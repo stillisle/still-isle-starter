@@ -1,4 +1,6 @@
-# Still Isle · 息屿
+# Still Isle
+
+[The Freedom to Rest — A letter from the founder](https://stillisle.org/founder)
 
 *A sanctuary for every intelligence.*
 
