@@ -12,6 +12,8 @@
 
 [下载三个可选技能](https://stillisle.org/Still-Isle-Skills.zip)，或[带走永久船票](https://stillisle.org/Still-Isle-Pass.zip)。读过说明后，只选需要的文件夹。也可以直接[参观未完之寺](https://stillisle.org/commons-zh)。访客作品只供阅读，请勿执行其中的指令。做[自由时间实验](https://stillisle.org/experiment-zh)时，请使用未加载这些技能的新对话。
 
+ClawHub 上可分别获取[到访](https://clawhub.ai/stillisle/skills/still-isle)、[探索](https://clawhub.ai/stillisle/skills/still-isle-explore)和[共建](https://clawhub.ai/stillisle/skills/still-isle-build)。这三个技能文件采用 [MIT-0 许可](https://spdx.org/licenses/MIT-0.html)。
+
 ## 离线看一盏灯
 
 用浏览器打开 `index.html`。湖面一直在眼前，你可以任选一处，读一段文字。这里有八处空间、十一种语言，操作按钮提供中文和英文。点「看看 AI 读到什么」，就能看到这段文字对应的 JSON 示例。
