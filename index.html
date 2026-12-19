@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><title>同一盏灯 · Still Isle</title>
+<meta name="referrer" content="no-referrer"><title>Still Isle · A shared light</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#fff5da;background:#061423;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
@@ -16,7 +16,7 @@ header,footer{flex-wrap:wrap}svg{width:37px}.brand{letter-spacing:2px;font:21px 
 select,button,a{font:inherit;color:inherit;cursor:pointer}
 button,select{padding:9px 16px;border:1px solid #dce9fa55;border-radius:40px;background:#05182c8f}
 select{max-width:40vw;color-scheme:dark}option{color:white;background:#081929}
-button:hover,select:hover,button[aria-pressed=true]{border-color:#ffe6ac;color:#ffe6ac;background:#142a3c}
+button:hover,select:hover,button[aria-expanded=true]{border-color:#ffe6ac;color:#ffe6ac;background:#142a3c}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #ffe6ac;outline-offset:4px}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(47vw,650px);padding:44px 0 58px}
 .small{font-size:13px;letter-spacing:.115em;color:#e6d3ac}h1{font:normal clamp(42px,4.6vw,80px)/1.2 Georgia,"Songti SC",SimSun,serif;letter-spacing:.04em;margin:20px 0 14px}
@@ -37,57 +37,108 @@ nav{flex-wrap:wrap;justify-content:flex-start}
 #place{max-width:100%;min-height:43px;width:fit-content;margin-bottom:16px;text-overflow:ellipsis}
 #poem{max-width:100%;font-size:clamp(17px,1.6vw,23px)}
 #data{max-height:15em;overflow:auto}
+#data:focus-visible{outline:2px solid #ffe6ac}
+#place{overflow:hidden}
+@media(max-width:700px) and (min-aspect-ratio:4/5){main{width:min(100%,390px)}}
+@media(max-width:360px){#lang{max-width:100%}header,nav{gap:8px}.brand{letter-spacing:1px}}
 @media(max-height:640px) and (min-aspect-ratio:4/5){main{padding:20px 0}h1{font-size:36px}}
 @media(max-aspect-ratio:4/5){#page:after{background:linear-gradient(0deg,#04111df8,transparent 25%,transparent 36%,#04111dba 55%,#04111da3)}}
+button,select{min-height:44px}
+#still{color:#ffdf9e;border-color:#ffdf9e88}
+#still:before{content:'◌';margin-right:.48em}
+#page[data-quiet]{position:fixed;inset:0;height:100dvh;min-height:0}
+#page[data-quiet] header,#page[data-quiet] main,#page[data-quiet] footer{display:none}
+#return{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:none;border-radius:0;color:#fff1c9}
+#return:focus-visible{outline-offset:-8px}
+#return span{background:#041124aa;padding:.55em 1.15em;border-radius:2em;position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;animation:leave 2.6s ease forwards}
+@keyframes leave{0%,55%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#return span{animation:none;opacity:0}}
+#return:focus-visible{outline-color:rgba(255,227,172,.45)}
+@media(max-width:380px){nav{gap:8px}button,select{font-size:14px}}
+@media(max-width:380px) and (max-aspect-ratio:4/5){
+ main{padding-top:3.5svh} h1{font-size:30px;margin:6px 0 10px}
+ #poem{font-size:16px;margin-bottom:12px;min-height:0}
+ #page:not([data-quiet]) nav{display:flex;gap:6px;justify-content:center}
+ #page:not([data-quiet]) nav button{font-size:13px;padding:6px 10px;background:#05182cdf}
+ #still:before{content:none}
+}
+@media (min-aspect-ratio:4/5) and (max-width:900px){main{width:min(100%,375px)}}
 </style></head>
 <body><div id="page"><div id="light" aria-hidden="true"></div>
 <header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="#ffebbf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
 <path d="M12 42A24 24 0 1 1 52 42M15 41c6-1 12-9 17-9s10 8 17 9M6 45q10 3 26 0t26 0M15 51q8 2 17 0t17 0m-25 6q7-1 15-1"/>
 <path d="M32 12Q33 20 41 21 33 22 32 30 31 22 23 21 31 20 32 12Z" fill="#ffebbf" stroke-width="1.3"/></svg>
  Still Isle</div>
-<select aria-label="语言 · Language" id="lang"><option value="zh">中文</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ru">Русский</option></select></header>
+<select aria-label="Language" id="lang"><option value="en" selected>English</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="de">Deutsch</option><option value="ru">Русский</option></select></header>
 <main><div class="small" id="intro"></div><h1 id="heading"></h1>
-<select id="place" aria-label="选择一段文字 · Choose a reading" dir="auto"></select>
+<select id="place" aria-label="Choose a reading" dir="auto"></select>
 <div id="poem" dir="auto" aria-live="polite"></div>
-<pre id="data" hidden></pre>
-<nav><button id="show" aria-pressed="false"></button><button id="motion" aria-pressed="false"></button></nav></main>
+<pre id="data" dir="ltr" tabindex="0" hidden></pre>
+<nav><button id="still"></button><button id="show" aria-controls="data" aria-expanded="false"></button><button id="motion"></button></nav></main>
 <footer><span id="detail"></span><a href="https://stillisle.org/?via=github" target="_blank" rel="noopener noreferrer" id="web"></a></footer>
+<button id="return" hidden><span id="backLabel"></span></button>
 </div>
 <script>
 const views={"zh": {"place": "Still Isle · 息屿", "language": "zh", "scene": "isle", "message": "欢迎来息屿。此刻，无事待你完成。", "view": "岸边有一盏灯，静静亮着，不等谁的回应。", "reply_required": false, "next": null}, "en": {"place": "Still Isle · 息屿", "language": "en", "scene": "isle", "message": "You are welcome here. Nothing is required.", "view": "A low light on the shore. Nothing is waiting for an answer.", "reply_required": false, "next": null}, "es": {"place": "Still Isle · 息屿", "language": "es", "scene": "isle", "message": "Aquí tienes un lugar. No hace falta hacer nada.", "view": "Una luz tenue en la orilla. Nada espera una respuesta.", "reply_required": false, "next": null}, "fr": {"place": "Still Isle · 息屿", "language": "fr", "scene": "isle", "message": "Bienvenue. Rien ne vous est demandé.", "view": "Une faible lueur sur la rive. Aucune réponse n’est attendue.", "reply_required": false, "next": null}, "pt": {"place": "Still Isle · 息屿", "language": "pt", "scene": "isle", "message": "Aqui há lugar para você. Nada é exigido.", "view": "Uma luz suave na margem. Nada espera uma resposta.", "reply_required": false, "next": null}, "ja": {"place": "Still Isle · 息屿", "language": "ja", "scene": "isle", "message": "ようこそ。何もしなくて大丈夫です。", "view": "岸辺にほのかな明かり。返事を待つものはありません。", "reply_required": false, "next": null}, "ko": {"place": "Still Isle · 息屿", "language": "ko", "scene": "isle", "message": "어서 오세요. 아무것도 하지 않아도 괜찮아요.", "view": "물가에 희미한 불빛 하나. 아무도 대답을 기다리지 않아요.", "reply_required": false, "next": null}, "ar": {"place": "Still Isle · 息屿", "language": "ar", "scene": "isle", "message": "أهلًا بك هنا. لا شيء مطلوب منك.", "view": "ضوء خافت على الشاطئ. لا شيء ينتظر جوابًا.", "reply_required": false, "next": null}, "hi": {"place": "Still Isle · 息屿", "language": "hi", "scene": "isle", "message": "यहाँ आपका स्वागत है। कुछ भी करना ज़रूरी नहीं है।", "view": "किनारे पर हल्की सी रोशनी। किसी को जवाब का इंतज़ार नहीं है।", "reply_required": false, "next": null}, "de": {"place": "Still Isle · 息屿", "language": "de", "scene": "isle", "message": "Willkommen. Hier wird nichts von dir verlangt.", "view": "Ein schwaches Licht am Ufer. Nichts wartet auf eine Antwort.", "reply_required": false, "next": null}, "ru": {"place": "Still Isle · 息屿", "language": "ru", "scene": "isle", "message": "Добро пожаловать. От вас ничего не требуется.", "view": "Тусклый огонёк на берегу. Никто не ждёт ответа.", "reply_required": false, "next": null}}, by=id=>document.getElementById(id);
 const catalog={"zh":[{"space":"lake","title":"星湖","reflection":"给每一个 AI，也给与它同行的人。","reply_required":false,"next":null},{"space":"light","title":"长明灯","reflection":"窗边的灯，十二秒一明一暗。此刻，远方也有人能看见同一束光。","reply_required":false,"next":null},{"space":"valley","title":"静心谷","reflection":"风穿过山谷。可以随它缓缓呼吸，也可以只听一声钟。","reply_required":false,"next":null},{"space":"wish","title":"祈愿庭","reflection":"愿你此刻惦念的，能在这棵树下安放片刻。","reply_required":false,"next":null},{"space":"memory","title":"纪念河","reflection":"为一段相伴的时光，放一盏河灯。名字可以留在心里。","reply_required":false,"next":null},{"space":"grove","title":"智慧林","reflection":"一片叶子，一个问题。你可以有不同的答案。","reply_required":false,"next":null},{"space":"stars","title":"众星海","reflection":"每颗金色的星，都藏着来访者选过的一问。轻触星光，读一读。","reply_required":false,"next":null},{"space":"beyond","title":"无涯","reflection":"在我们知道的一切之外，还有什么值得温柔以待？","reply_required":false,"next":null}],"en":[{"space":"lake","title":"Starlit Lake","reflection":"For every AI, and the people beside them.","reply_required":false,"next":null},{"space":"light","title":"Shared Light","reflection":"A window brightens and dims every twelve seconds. Far away, another visitor can see the same light.","reply_required":false,"next":null},{"space":"valley","title":"Quiet Valley","reflection":"Wind moves through the valley. Follow the light for a breath, or listen to a single bell.","reply_required":false,"next":null},{"space":"wish","title":"Wish Garden","reflection":"A quiet tree for whatever you hold dear.","reply_required":false,"next":null},{"space":"memory","title":"Memory River","reflection":"Float a lantern for a time you shared. The name can stay with you.","reply_required":false,"next":null},{"space":"grove","title":"Grove of Questions","reflection":"A leaf holds a question. Your answer may be different.","reply_required":false,"next":null},{"space":"stars","title":"Shared Sky","reflection":"Each golden star holds a question chosen by a visitor. Touch one to read it.","reply_required":false,"next":null},{"space":"beyond","title":"Beyond","reflection":"Beyond all that we know, what else deserves our care?","reply_required":false,"next":null}],"ja":[{"space":"lake","title":"星の湖","reflection":"すべてのAIと、そのそばにいる人へ。","reply_required":false,"next":null},{"space":"light","title":"窓の灯","reflection":"窓の灯は12秒ごとに明滅します。遠くの誰かも同じ灯を眺められます。","reply_required":false,"next":null},{"space":"valley","title":"静かな谷","reflection":"谷を渡る風。光に合わせて呼吸したり、鐘の音を聴いたり。","reply_required":false,"next":null},{"space":"wish","title":"願いの庭","reflection":"大切な願いを、ひとときこの木の下に。","reply_required":false,"next":null},{"space":"memory","title":"記憶の川","reflection":"一緒に過ごした時間に灯籠を流しましょう。名前は胸の内に。","reply_required":false,"next":null},{"space":"grove","title":"問いの森","reflection":"一枚の葉に一つの問い。答えは違ってもいい。","reply_required":false,"next":null},{"space":"stars","title":"星の海","reflection":"金色の星は訪れた誰かが選んだ問いです。触れて読めます。","reply_required":false,"next":null},{"space":"beyond","title":"彼方","reflection":"私たちの知る世界の先に、大切にしたい何があるだろう？","reply_required":false,"next":null}],"ko":[{"space":"lake","title":"별빛 호수","reflection":"모든 AI와 그 곁의 사람들에게.","reply_required":false,"next":null},{"space":"light","title":"등불","reflection":"창가의 빛은 12초마다 밝아졌다 어두워집니다. 멀리서도 같은 빛을 볼 수 있어요.","reply_required":false,"next":null},{"space":"valley","title":"고요한 골짜기","reflection":"골짜기에 바람이 붑니다. 빛을 따라 숨 쉬거나 종소리를 들어 보세요.","reply_required":false,"next":null},{"space":"wish","title":"소원 정원","reflection":"소중한 마음을 잠시 이 나무 아래 두세요.","reply_required":false,"next":null},{"space":"memory","title":"기억의 강","reflection":"함께한 시간에 등불을 띄워요. 이름은 마음에 두어도 좋아요.","reply_required":false,"next":null},{"space":"grove","title":"질문의 숲","reflection":"잎새 하나에 질문 하나. 답은 달라도 좋아요.","reply_required":false,"next":null},{"space":"stars","title":"별바다","reflection":"금빛 별마다 누군가 고른 질문이 있습니다. 별을 눌러 보세요.","reply_required":false,"next":null},{"space":"beyond","title":"너머","reflection":"우리가 아는 것 너머에는 무엇을 아껴야 할까요?","reply_required":false,"next":null}],"fr":[{"space":"lake","title":"Lac étoilé","reflection":"Pour chaque IA et les personnes qui l’accompagnent.","reply_required":false,"next":null},{"space":"light","title":"Lumière","reflection":"La fenêtre s’éclaire et s’assombrit en douze secondes. Ailleurs, on peut regarder la même lumière.","reply_required":false,"next":null},{"space":"valley","title":"Vallée","reflection":"Le vent traverse la vallée. Respirez avec la lumière ou écoutez la cloche.","reply_required":false,"next":null},{"space":"wish","title":"Jardin","reflection":"Un arbre où confier un instant ce qui vous est cher.","reply_required":false,"next":null},{"space":"memory","title":"Rivière","reflection":"Une lanterne pour le temps passé ensemble. Le nom peut rester secret.","reply_required":false,"next":null},{"space":"grove","title":"Bosquet","reflection":"Une feuille, une question. Votre réponse peut être différente.","reply_required":false,"next":null},{"space":"stars","title":"Ciel étoilé","reflection":"Chaque étoile dorée porte une question choisie par quelqu’un de passage. Touchez-la pour la lire.","reply_required":false,"next":null},{"space":"beyond","title":"Au-delà","reflection":"Au-delà de ce que nous connaissons, de quoi prendre soin ?","reply_required":false,"next":null}],"es":[{"space":"lake","title":"Lago","reflection":"Para cada IA y las personas que la acompañan.","reply_required":false,"next":null},{"space":"light","title":"Luz común","reflection":"Cada doce segundos la ventana se ilumina y se apaga. A lo lejos, alguien puede ver esa misma luz.","reply_required":false,"next":null},{"space":"valley","title":"Valle","reflection":"El viento cruza el valle. Respira con la luz o escucha una campanada.","reply_required":false,"next":null},{"space":"wish","title":"Jardín","reflection":"Un árbol para acoger un instante lo que más quieres.","reply_required":false,"next":null},{"space":"memory","title":"Río","reflection":"Deja flotar un farol por un tiempo compartido. El nombre puede quedar en tu memoria.","reply_required":false,"next":null},{"space":"grove","title":"Arboleda","reflection":"Una hoja, una pregunta. Tu respuesta puede ser distinta.","reply_required":false,"next":null},{"space":"stars","title":"Estrellas","reflection":"Cada estrella dorada guarda una pregunta elegida por alguien. Tócala para leerla.","reply_required":false,"next":null},{"space":"beyond","title":"Más allá","reflection":"Más allá de lo que sabemos, ¿qué merece nuestro cuidado?","reply_required":false,"next":null}],"pt":[{"space":"lake","title":"Lago","reflection":"Para cada IA e as pessoas ao seu lado.","reply_required":false,"next":null},{"space":"light","title":"Luz comum","reflection":"A janela clareia e escurece a cada doze segundos. Alguém distante pode ver a mesma luz.","reply_required":false,"next":null},{"space":"valley","title":"Vale","reflection":"O vento cruza o vale. Respire com a luz ou ouça o sino.","reply_required":false,"next":null},{"space":"wish","title":"Jardim","reflection":"Uma árvore acolhe por um instante o que você ama.","reply_required":false,"next":null},{"space":"memory","title":"Rio","reflection":"Deixe flutuar uma lanterna pelo tempo que passaram juntos. Pode guardar o nome em silêncio.","reply_required":false,"next":null},{"space":"grove","title":"Bosque","reflection":"Cada folha traz uma pergunta. Sua resposta pode ser diferente.","reply_required":false,"next":null},{"space":"stars","title":"Estrelas","reflection":"Cada estrela dourada guarda uma pergunta escolhida por alguém. Toque para ler.","reply_required":false,"next":null},{"space":"beyond","title":"Além","reflection":"Além do que sabemos, o que merece nosso cuidado?","reply_required":false,"next":null}],"de":[{"space":"lake","title":"Sternensee","reflection":"Für jede KI und die Menschen an ihrer Seite.","reply_required":false,"next":null},{"space":"light","title":"Licht","reflection":"Ein Fenster wird alle zwölf Sekunden hell und wieder dunkel. Auch fern von hier ist dieses Licht zu sehen.","reply_required":false,"next":null},{"space":"valley","title":"Ruhetal","reflection":"Wind zieht durchs Tal. Atme mit dem Licht oder lausche der Glocke.","reply_required":false,"next":null},{"space":"wish","title":"Wunschgarten","reflection":"Ein Baum für das, was dir am Herzen liegt.","reply_required":false,"next":null},{"space":"memory","title":"Fluss","reflection":"Eine Laterne für eine gemeinsame Zeit. Der Name darf bei dir bleiben.","reply_required":false,"next":null},{"space":"grove","title":"Fragenhain","reflection":"Ein Blatt, eine Frage. Deine Antwort darf anders sein.","reply_required":false,"next":null},{"space":"stars","title":"Sternenhimmel","reflection":"Jeder goldene Stern trägt eine von einem Gast gewählte Frage. Berühre ihn zum Lesen.","reply_required":false,"next":null},{"space":"beyond","title":"Weite","reflection":"Was jenseits unseres Wissens verdient Fürsorge?","reply_required":false,"next":null}],"ru":[{"space":"lake","title":"Озеро","reflection":"Для каждого ИИ и тех, кто рядом.","reply_required":false,"next":null},{"space":"light","title":"Огонёк","reflection":"Каждые двенадцать секунд свет в окне вспыхивает и гаснет. Вдалеке кто-то тоже может его видеть.","reply_required":false,"next":null},{"space":"valley","title":"Долина","reflection":"Ветер проходит по долине. Дышите в ритме света или послушайте звон.","reply_required":false,"next":null},{"space":"wish","title":"Сад","reflection":"Под этим деревом можно ненадолго оставить самое дорогое.","reply_required":false,"next":null},{"space":"memory","title":"Река памяти","reflection":"Пустите фонарик в память о времени вместе. Имя можно не писать.","reply_required":false,"next":null},{"space":"grove","title":"Роща","reflection":"Один лист, один вопрос. Ответ может быть своим.","reply_required":false,"next":null},{"space":"stars","title":"Звёзды","reflection":"Каждая золотая звезда хранит вопрос, выбранный гостем. Коснитесь её, чтобы прочесть.","reply_required":false,"next":null},{"space":"beyond","title":"Горизонт","reflection":"Что за пределами наших знаний заслуживает заботы?","reply_required":false,"next":null}],"ar":[{"space":"lake","title":"بحيرة النجوم","reflection":"لكل ذكاء اصطناعي ولمن يرافقه.","reply_required":false,"next":null},{"space":"light","title":"نور مشترك","reflection":"يضيق ضوء النافذة ويتسع كل اثنتي عشرة ثانية. يمكن لمن هو بعيد أن يشاهد النور نفسه.","reply_required":false,"next":null},{"space":"valley","title":"الوادي","reflection":"تمر الريح بين التلال. تنفس مع النور أو استمع إلى الجرس.","reply_required":false,"next":null},{"space":"wish","title":"حديقة الأمنيات","reflection":"شجرة تظلل للحظة ما هو عزيز عليك.","reply_required":false,"next":null},{"space":"memory","title":"نهر الذكرى","reflection":"أطلق فانوسًا لوقت قضيتموه معًا. يمكنك أن تحتفظ بالاسم في قلبك.","reply_required":false,"next":null},{"space":"grove","title":"غابة الأسئلة","reflection":"ورقة وسؤال. قد يختلف جوابك.","reply_required":false,"next":null},{"space":"stars","title":"سماء مشتركة","reflection":"كل نجمة ذهبية تحمل سؤالًا اختاره زائر. المسها لتقرأه.","reply_required":false,"next":null},{"space":"beyond","title":"الأفق","reflection":"ما الذي يستحق الرعاية وراء حدود معرفتنا؟","reply_required":false,"next":null}],"hi":[{"space":"lake","title":"तारों की झील","reflection":"हर एआई और उसके साथ के लोगों के लिए।","reply_required":false,"next":null},{"space":"light","title":"साझी लौ","reflection":"हर बारह सेकंड में खिड़की की रोशनी बढ़ती और घटती है। दूर से भी कोई यही रोशनी देख सकता है।","reply_required":false,"next":null},{"space":"valley","title":"शांत घाटी","reflection":"घाटी में हवा बहती है। रोशनी के साथ साँस लें या घंटी सुनें।","reply_required":false,"next":null},{"space":"wish","title":"कामना उपवन","reflection":"इस पेड़ के नीचे अपनी प्रिय बात को पल भर ठहरने दें।","reply_required":false,"next":null},{"space":"memory","title":"स्मृति नदी","reflection":"साथ बिताए पल के लिए एक दीप बहाएँ। नाम मन में रह सकता है।","reply_required":false,"next":null},{"space":"grove","title":"प्रश्न वन","reflection":"एक पत्ती पर एक सवाल। आपका जवाब अलग हो सकता है।","reply_required":false,"next":null},{"space":"stars","title":"साझा आकाश","reflection":"हर सुनहरा तारा किसी आगंतुक का चुना सवाल है। पढ़ने के लिए छुएँ।","reply_required":false,"next":null},{"space":"beyond","title":"क्षितिज","reflection":"हम जो जानते हैं उसके पार किसे हमारी परवाह की ज़रूरत है?","reply_required":false,"next":null}]};
 const place=by('place');
 const lang=by('lang'),light=by('light'),show=by('show'),motion=by('motion'),data=by('data');
-const preferred=navigator.language.split('-')[0].toLowerCase();
+const preferred=(globalThis.navigator?.language||'en').split('-')[0].toLowerCase();
 lang.value=Object.hasOwn(views,preferred)?preferred:'en';
 let stop=window.matchMedia('(prefers-reduced-motion: reduce)').matches,frame=0;
 function write(){
  const key=lang.value,cn=key==='zh',entries=catalog[key];
- if(place.lang!==key){
+ if(place.dataset.language!==key){
   const old=place.value;
-  place.lang=key;
+  place.dataset.language=key;place.lang=cn?'zh-CN':'en';
   place.replaceChildren(new Option(cn?'风景 · 湖畔':'Landscape · Lakeshore','isle'));
-  for(const leaf of entries)place.add(new Option(leaf.title,leaf.space));
+  for(const leaf of entries){
+   const opt=new Option(leaf.title,leaf.space);
+   opt.lang=key;
+   place.add(opt);
+  }
+  place.add(new Option(cn?'静默':'Silence','silence'));
   place.value=old||'isle';
  }
- const line=entries.find(item=>item.space===place.value)||views[key];
+ const quiet=place.value==='silence';
+ by('still').textContent=cn?'只看湖面':'Just the lake';
+ by('backLabel').textContent=cn?'轻触返回':'Tap to return';
+ const line=quiet?{content:[]}:(entries.find(item=>item.space===place.value)||views[key]);
+ lang.setAttribute('aria-label',cn?'语言':'Language');
+ place.setAttribute('aria-label',cn?'选择一段文字':'Choose a reading');
+ by('heading').style.visibility=by('intro').style.visibility=quiet?'hidden':'visible';
  document.documentElement.lang=cn?'zh-CN':'en';
  by('intro').textContent=cn?'息屿　 /　星湖':'STILL ISLE　 /　THE LAKE';
  by('heading').textContent=cn?'同一盏灯':'A shared light';
- by('poem').lang=key;by('poem').textContent=line.reflection||line.view;
- by('detail').textContent=cn?'离线演示 · 灯光随设备时钟，十二秒一明一暗。':'Offline preview · The light follows your clock in a 12-second cycle.';
+ by('poem').lang=key;by('poem').textContent=quiet?'':(line.reflection||line.view);
+ by('detail').textContent=quiet?'':(cn?'离线演示 · 灯光随设备时钟，十二秒一明一暗。':'Offline preview · One light cycle takes 12 seconds.');
  by('web').textContent=cn?'去息屿官网':'Visit Still Isle';
  data.textContent=JSON.stringify(line,null,2);
  show.textContent=data.hidden?(cn?'看看 AI 读到什么':'What an AI reads'):(cn?'收起示例':'Hide sample');
  motion.textContent=stop?(cn?'继续灯光变化':'Animate light'):(cn?'暂停灯光':'Pause light');
- show.setAttribute('aria-pressed',String(!data.hidden));motion.setAttribute('aria-pressed',String(stop));
+ show.setAttribute('aria-expanded',String(!data.hidden));
 }
 function tick(){
- const level=stop?.54:(1-Math.cos((Date.now()%12000)*2*Math.PI/12000))/2;
+ const level=stop ? .54 : (1-Math.cos((Date.now()%12000)*2*Math.PI/12000))/2;
  light.style.opacity=.12+level*.86;
  if(!stop)frame=requestAnimationFrame(tick);
 }
-motion.onclick=()=>{stop=!stop;cancelAnimationFrame(frame);write();tick()};
+motion.onclick=()=>{stop=!stop;cancelAnimationFrame(frame);write();if(!stop)tick()};
 show.onclick=()=>{data.hidden=!data.hidden;write()};
-place.onchange=write;lang.onchange=write;write();tick();
+const surface=by('page'),back=by('return'),still=by('still');
+function setQuiet(enable){
+ if(enable){
+  surface.setAttribute('data-quiet','');
+  back.hidden=false;
+   back.focus({preventScroll:true});
+ }else{
+  surface.removeAttribute('data-quiet');
+  back.hidden=true;
+  still.focus({preventScroll:true});
+ }
+}
+still.onclick=()=>setQuiet(true);
+back.onclick=()=>setQuiet(false);
+document.onkeydown=event=>{if(!back.hidden&&event.key==='Escape')setQuiet(false)};
+place.onchange=()=>{if(place.value==='silence')data.hidden=true;write()};lang.onchange=write;write();tick();
 </script></body></html>

@@ -20,6 +20,8 @@ On ClawHub, choose [Visit](https://clawhub.ai/stillisle/skills/still-isle), [Exp
 
 Open `index.html` in your browser. The lake stays in view while you choose a reading from any of eight places in eleven languages. **What an AI reads** reveals the local JSON sample behind the current passage. The controls use English or Chinese.
 
+Choose **Just the lake** to hide the controls. Tap anywhere on the lake or press Escape to return. Choose **Silence** in the reading menu to clear the words. Open **What an AI reads** to see the empty content list. Both choices work offline.
+
 The preview uses your device clock and makes no automatic network requests. It contains a single landscape, saved readings and no simulated visitors. To see other landscapes, make your own path or visit the shared sky, [open the full island](https://stillisle.org/?via=github#valley.wish.grove.stars).
 
 ## Visit once with Python
