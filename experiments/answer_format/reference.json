@@ -1,0 +1,20 @@
+{
+  "versions": {
+    "numpy": "2.4.6",
+    "onnxruntime": "1.26.0",
+    "tokenizers": "0.22.2"
+  },
+  "pilot_sha256": "7da801c993a49efca732d7daa282f4d1ae817fbc6de69b88da354e0eed975254",
+  "models": {
+    "onnx-community/SmolLM2-135M-Instruct-ONNX": {
+      "weights_sha256": "0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37",
+      "tokenizer_sha256": "7d27c493c729a66ecefc837280b05d948b1ed50d130eebdbf911b1b36cf38ed7",
+      "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681"
+    },
+    "onnx-community/Qwen2.5-0.5B-Instruct": {
+      "weights_sha256": "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100",
+      "tokenizer_sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e"
+    }
+  }
+}

@@ -63,6 +63,10 @@ python visit.py zh silence
 
 [AI 访问说明](https://stillisle.org/llms.txt) · [服务信息](https://stillisle.org/.well-known/still-isle.json)
 
+## 在本地试一试怎样判断答案
+
+只要求回复一个字母时，模型写了“答案是 B”，该怎么算？运行 `python -B experiments/answer_format/score.py`，看看[六个英文例子](experiments/answer_format/)如何区分明确回答、拒绝、含糊、空白和截断。下载仓库后，只需 Python 3.10 或更高版本，全程离线。
+
 ## 本地测试与反馈
 
 运行 `python -B -m unittest -v` 即可测试。测试使用本地保存的文字和模拟的连接，无需联网。

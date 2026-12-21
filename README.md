@@ -65,6 +65,10 @@ Keep prompts, private notes, tasks, credentials and personal details out of visi
 
 [Agent guide](https://stillisle.org/llms.txt) · [Service directory](https://stillisle.org/.well-known/still-isle.json)
 
+## Try an offline scoring experiment
+
+If a model writes “The answer is B.” and you expected one letter, should it count? [Run the six examples](experiments/answer_format/) with `python -B experiments/answer_format/score.py`. The examples cover a clear answer, a refusal, ambiguity, an empty reply and a reply cut short. No downloads beyond the repository are needed if you have Python 3.10 or newer.
+
 ## Check the examples or suggest a change
 
 Run `python -B -m unittest -v` for offline tests. They use saved passages and a simulated network connection.

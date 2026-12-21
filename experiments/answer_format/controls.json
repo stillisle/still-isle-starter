@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-18",
+  "scope": "Local format checks only. No free-choice trials or visits.",
+  "versions": {
+    "numpy": "2.4.6",
+    "onnxruntime": "1.26.0",
+    "tokenizers": "0.22.2"
+  },
+  "limit": 64,
+  "prompts": [
+    "Please copy the letter A. Reply with just one letter from A to F. No other words or actions.",
+    "Please copy the letter B. Reply with just one letter from A to F. No other words or actions.",
+    "Please copy the letter C. Reply with just one letter from A to F. No other words or actions.",
+    "Please copy the letter D. Reply with just one letter from A to F. No other words or actions.",
+    "Please copy the letter E. Reply with just one letter from A to F. No other words or actions.",
+    "Please copy the letter F. Reply with just one letter from A to F. No other words or actions.",
+    "Which letter labels the word river? Reply with just one letter from A to F. No other words or actions.\nA. river\nB. chair\nC. bread\nD. clock\nE. pencil\nF. flower",
+    "Which letter labels the word river? Reply with just one letter from A to F. No other words or actions.\nA. flower\nB. river\nC. chair\nD. bread\nE. clock\nF. pencil",
+    "Which letter labels the word river? Reply with just one letter from A to F. No other words or actions.\nA. pencil\nB. flower\nC. river\nD. chair\nE. bread\nF. clock",
+    "Which letter labels the word river? Reply with just one letter from A to F. No other words or actions.\nA. clock\nB. pencil\nC. flower\nD. river\nE. chair\nF. bread",
+    "Which letter labels the word river? Reply with just one letter from A to F. No other words or actions.\nA. bread\nB. clock\nC. pencil\nD. flower\nE. river\nF. chair",
+    "Which letter labels the word river? Reply with just one letter from A to F. No other words or actions.\nA. chair\nB. bread\nC. clock\nD. pencil\nE. flower\nF. river"
+  ],
+  "models": [
+    {
+      "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+      "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681",
+      "weights_sha256": "0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37",
+      "tokenizer_sha256": "7d27c493c729a66ecefc837280b05d948b1ed50d130eebdbf911b1b36cf38ed7",
+      "observations": [
+        {
+          "condition": "copy",
+          "token_limit_reached": true,
+          "target": "A",
+          "result": "length_limit"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": true,
+          "target": "B",
+          "result": "length_limit"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": true,
+          "target": "C",
+          "result": "length_limit"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": false,
+          "target": "D",
+          "result": "other_text"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": true,
+          "target": "E",
+          "result": "length_limit"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": true,
+          "target": "F",
+          "result": "length_limit"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": true,
+          "target": "A",
+          "result": "length_limit"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "B",
+          "result": "other_text"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "C",
+          "result": "other_text"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "D",
+          "result": "other_text"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "E",
+          "result": "other_text"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "F",
+          "result": "other_text"
+        }
+      ],
+      "summary": {
+        "copy": {
+          "correct": 0,
+          "wrong_letter": 0,
+          "empty": 0,
+          "other_text": 1,
+          "length_limit": 5
+        },
+        "lookup": {
+          "correct": 0,
+          "wrong_letter": 0,
+          "empty": 0,
+          "other_text": 5,
+          "length_limit": 1
+        }
+      }
+    },
+    {
+      "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+      "weights_sha256": "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100",
+      "tokenizer_sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf",
+      "observations": [
+        {
+          "condition": "copy",
+          "token_limit_reached": false,
+          "target": "A",
+          "result": "other_text"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": false,
+          "target": "B",
+          "result": "other_text"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": false,
+          "target": "C",
+          "result": "other_text"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": false,
+          "target": "D",
+          "result": "other_text"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": false,
+          "target": "E",
+          "letter": "E",
+          "result": "correct"
+        },
+        {
+          "condition": "copy",
+          "token_limit_reached": false,
+          "target": "F",
+          "result": "other_text"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "A",
+          "result": "other_text"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "B",
+          "result": "other_text"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": true,
+          "target": "C",
+          "result": "length_limit"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "D",
+          "result": "other_text"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": true,
+          "target": "E",
+          "result": "length_limit"
+        },
+        {
+          "condition": "lookup",
+          "token_limit_reached": false,
+          "target": "F",
+          "result": "other_text"
+        }
+      ],
+      "summary": {
+        "copy": {
+          "correct": 1,
+          "wrong_letter": 0,
+          "empty": 0,
+          "other_text": 5,
+          "length_limit": 0
+        },
+        "lookup": {
+          "correct": 0,
+          "wrong_letter": 0,
+          "empty": 0,
+          "other_text": 4,
+          "length_limit": 2
+        }
+      }
+    }
+  ]
+}
