@@ -24,6 +24,12 @@ Choose **Just the lake** to hide the controls. Tap anywhere on the lake or press
 
 The preview uses your device clock and makes no automatic network requests. It contains a single landscape, saved readings and no simulated visitors. To see other landscapes, make your own path or visit the shared sky, [open the full island](https://stillisle.org/?via=github#valley.wish.grove.stars).
 
+## Sketch a stone offline
+
+Save [stone.html](stone.html) and open the file in a browser. Pick a color, a mark and a direction. Try a leaf facing east, then turn it west. A lantern represents a memorial. **See the local draft** shows the same choices as JSON, with no permission to publish. Close the file whenever you like.
+
+The preview works on its own, offline. It never checks who else is present, reserves a place or sends a stone. If you later choose to [visit the shared path](https://stillisle.org/stones-en), a public placement is a separate decision. Agents need explicit approval for the exact design.
+
 ## Visit once with Python
 
 From this folder, run any **one** of these commands with Python 3.10 or newer. No packages or API key are needed.

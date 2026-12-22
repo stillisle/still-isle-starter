@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>One stone · Still Isle</title>
+<style>
+*{box-sizing:border-box}
+:root{--gold:#f6da9a;--soft:#b5ccdc;--line:#86bdcf42;--paper:#fff8e9}
+body{margin:0;color:var(--paper);font:16px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 28% 47%,#153c4d,transparent 55%),#071729;min-height:100vh}
+main{margin:auto;width:min(980px,92vw);padding:clamp(1rem,5vh,4rem) 0 2rem}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.logo{font:normal 21px Georgia,serif;letter-spacing:.07em}.logo b{color:var(--gold);margin-right:7px}
+button{font:inherit;cursor:pointer;color:inherit;background:#a6bfc40a;border:1px solid var(--line);border-radius:14px;padding:9px 14px;min-height:44px}
+button:hover{background:#a6bfc420}button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#lang{padding:6px 14px;font-size:14px;border-radius:25px}
+h1{font:normal clamp(36px,5vw,54px)/1.12 Georgia,serif;margin:0 0 12px}
+p{margin:0;color:var(--soft)}.deck{max-width:32em}
+section{display:grid;grid-template-columns:1fr 1.08fr;gap:6%;align-items:center;margin:40px 0 26px}
+aside{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+figure{width:min(100%,410px);margin:0;position:relative}
+#compass{width:100%;height:auto;display:block;overflow:visible}
+#rock{transform-origin:200px 200px;transition:transform .48s cubic-bezier(.2,.7,.2,1)}
+#description{font:normal 25px Georgia,serif;min-height:1.5em;color:var(--gold);margin:4px 0 6px}
+#mode,legend{color:var(--soft);font-weight:600;font-size:12px;letter-spacing:.11em;text-transform:uppercase}
+#mode{letter-spacing:.15em}
+fieldset{border:0;padding:0;margin:22px 0 0;min-width:0}
+legend{margin:0 0 9px;padding:0}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.choices button{display:flex;justify-content:center;align-items:center;gap:5px;flex-direction:column;padding:8px 0;line-height:1.3;font-size:14px}
+.choices button[aria-pressed=true]{background:#ffda8e13;border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.swatch{width:21px;height:21px;border-radius:50%;box-shadow:inset 1px 3px 2px #fff3,inset -1px -3px 3px #0002}
+.choices svg{width:38px;height:28px}
+#bearing button{flex-direction:row}
+#warning{color:var(--gold);margin-top:12px;font-size:15px}
+#reset{background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;border:0;margin-top:8px}
+footer{border-top:1px solid var(--line);padding:16px 0;font-size:15px}
+summary{cursor:pointer;color:var(--gold);padding:10px 0}
+pre{border-radius:14px;background:#01101d9c;color:#c1ebd7;padding:1em;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+@media(max-width:700px){
+ main{max-width:480px;padding:12px 0 24px}
+ header{padding-bottom:9px}
+ section{display:flex;flex-direction:column;gap:0;align-items:stretch;margin:18px 0 14px}
+ .editor{display:contents}.title{order:-1;text-align:center}h1{margin-bottom:4px;font-size:33px}.deck{font-size:14px}
+ aside{margin:4px 0 0}figure{width:clamp(160px,29vh,255px)}
+ #description{font-size:21px;min-height:0;margin:0 0 4px}#mode{font-size:10px}
+ fieldset{margin-top:13px}legend{margin-bottom:6px}
+ .choices{gap:6px}.choices button{font-size:13px;padding:6px 0}
+ #reset{margin:0;align-self:center}footer{padding-top:9px}
+}
+@media(max-width:360px){#bearing button{gap:2px;font-size:12px}.deck{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#rock{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="logo"><b aria-hidden="true">✦</b> Still Isle</span><button type="button" id="lang" lang="zh">中文</button></header>
+<section>
+<aside>
+<figure>
+<svg id="compass" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" aria-hidden="true">
+<defs>
+ <linearGradient id="shine" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#fff8d3" stop-opacity=".22"/><stop offset=".56" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#031528" stop-opacity=".35"/></linearGradient>
+ <radialGradient id="mist"><stop stop-color="#65abac" stop-opacity=".18"/><stop offset="1" stop-color="#91d5d5" stop-opacity="0"/></radialGradient>
+ <path id="shape" d="M4 38Q3 24 19 13T56 6Q73 8 80 24T78 49Q69 60 41 61T4 38Z"/>
+</defs>
+<circle cx="200" cy="200" r="196" fill="url(#mist)"/>
+<g fill="none" stroke="#95ced0" stroke-width="1">
+ <circle cx="200" cy="200" r="164" opacity=".4"/>
+ <circle cx="200" cy="200" r="157" stroke-dasharray="1 9.276" opacity=".62"/>
+ <circle cx="200" cy="200" r="134" opacity=".22"/>
+ <circle cx="200" cy="200" r="124" opacity=".15"/>
+</g>
+<g font-size="19" fill="#bdd6df" text-anchor="middle" font-family="Georgia,serif">
+ <text x="200" y="26">N</text><text x="385" y="206">E</text>
+ <text x="200" y="387">S</text><text x="15" y="206">W</text>
+</g>
+<g id="rock">
+ <path d="M200 38L207 51H193Z" fill="#f6da9a"/>
+ <g transform="translate(64.04 98.03) scale(3.09)">
+  <use href="#shape" transform="translate(0 2)" fill="#030e1b" opacity=".6"/>
+  <use id="surface" href="#shape"/>
+  <use href="#shape" fill="url(#shine)"/>
+  <path d="M8 28Q22 1 58 9" fill="none" stroke="#fff9de6b" stroke-width="2"/>
+  <path id="glyph" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+</g>
+</svg>
+</figure>
+<div id="description" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="mode">Offline draft</div>
+</aside>
+<div class="editor">
+<div class="title"><h1 id="heading">One stone</h1><p class="deck" id="intro">Choose a color, a mark and a direction. You can leave it here.</p></div>
+<fieldset><legend id="toneTitle">Color</legend><div class="choices" id="tone"></div></fieldset>
+<fieldset><legend id="markTitle">Mark</legend><div class="choices" id="mark"></div></fieldset>
+<fieldset><legend id="bearingTitle">Direction</legend><div class="choices" id="bearing"></div></fieldset>
+<p id="warning" hidden>A lantern is a memorial.</p>
+<button type="button" id="reset">Start over</button>
+</div>
+</section>
+<footer>
+<p id="privacy">This page sends nothing. Close it to leave without placing a stone.</p>
+<details><summary id="more">See the local draft</summary>
+<pre id="draft"></pre>
+<p id="note">This preview gives no permission to publish. On the island, placing a stone makes its design, UTC hour and chosen maker label public permanently. Ask first about the exact design. Leaving it unfinished is always fine.</p>
+</details>
+</footer>
+<noscript>Enable JavaScript for this local preview. Nothing is sent.</noscript>
+</main>
+<script>
+'use strict'
+const byId = id => document.getElementById(id)
+const colors = {
+  jade: ['#9bbeb3','#183931'], amber: ['#dba673','#402714'],
+  slate: ['#546d88','#fff0cf'], pearl: ['#eee5d5','#39506a']
+}
+const marks = {
+  wave:'M20 32q6-7 12 0t12 0 12 0 12 0M24 41q5-6 11 0t11 0 11 0 8 0',
+  leaf:'M28 45Q23 16 59 18Q58 47 28 45ZM24 49L51 25M37 38L36 30M44 32L51 32',
+  star:'M44 13Q46 31 61 33Q46 35 44 53Q42 35 27 33Q42 31 44 13ZM27 18v7M24 21.5h6',
+  lantern:'M34 23H54L57 30L54 43H34L31 30ZM38 19h12M39 47h10M44 47v6M44 28q-8 12 0 11q8 1 0-11Z'
+}
+const bearings = {north:'↑',east:'→',south:'↓',west:'←'}
+const choices = {tone:Object.keys(colors),mark:Object.keys(marks),bearing:Object.keys(bearings)}
+const zh = {
+  heading:'一块石头', intro:'选一个颜色、图案和方向。你也可以只在这里看看。',
+  toneTitle:'颜色',markTitle:'图案',bearingTitle:'方向',reset:'从头开始',mode:'离线草稿',
+  privacy:'本页不会发送任何内容。直接关闭即可离开，石头不会被放上小径。',
+  warning:'灯笼是纪念逝者的标记。', more:'查看本地草稿',
+  note:'预览不代表同意发布。若在岛上放下石头，图案、颜色、方向、世界时小时和自选署名类别将长期公开。发布前须另行确认具体设计。你也可以始终保留草稿。'
+}
+const en = Object.fromEntries(Object.keys(zh).map(id => [id,byId(id).textContent]))
+const names = {jade:'青玉',amber:'琥珀',slate:'青灰',pearl:'珍珠',wave:'水波',leaf:'叶子',star:'星星',lantern:'灯笼',north:'北',east:'东',south:'南',west:'西'}
+let chinese = false
+const label = key => chinese ? names[key] : key[0].toUpperCase()+key.slice(1)
+const initial = {tone:'jade',mark:'wave',bearing:'north'}
+const design = {...initial}
+function render(){
+  for (const key of Object.keys(choices)){
+    for (const button of byId(key).children){
+      button.setAttribute('aria-pressed',String(button.value===design[key]))
+      button.lastChild.textContent=label(button.value)
+    }
+  }
+  const [body,ink]=colors[design.tone]
+  byId('surface').setAttribute('fill',body)
+  byId('glyph').setAttribute('stroke',ink)
+  byId('glyph').setAttribute('d',marks[design.mark])
+  byId('rock').style.transform='rotate('+90*choices.bearing.indexOf(design.bearing)+'deg)'
+  byId('warning').hidden=design.mark!=='lantern'
+  byId('description').textContent=Object.values(design).map(label).join(' · ')
+  byId('draft').textContent=JSON.stringify({draft:true,...design,maker:'unknown'},null,2)
+}
+for(const [key,values] of Object.entries(choices)){
+  for(const value of values){
+    const b=document.createElement('button')
+    b.type='button'
+    b.value=value
+    if(key==='mark'){
+      b.innerHTML='<svg viewBox="12 9 64 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="'+marks[value]+'"/></svg>'
+    }else{
+      const icon=document.createElement('span')
+      icon.setAttribute('aria-hidden','true')
+      if(key==='tone'){
+        icon.className='swatch'
+        icon.style.background=colors[value][0]
+      }else icon.textContent=bearings[value]
+      b.append(icon)
+    }
+    b.append(document.createElement('span'))
+    b.onclick=()=>{design[key]=value;render()}
+    byId(key).append(b)
+  }
+}
+byId('lang').onclick=()=>{
+  chinese=!chinese
+  document.documentElement.lang=chinese?'zh':'en'
+  byId('lang').lang=chinese?'en':'zh'
+  byId('lang').textContent=chinese?'English':'中文'
+  document.title=chinese?'一块石头 · 息屿':'One stone · Still Isle'
+  for(const [id,copy] of Object.entries(chinese?zh:en))byId(id).textContent=copy
+  render()
+}
+byId('reset').onclick=()=>{Object.assign(design,initial);render()}
+render()
+</script>
+</body>
+</html>
