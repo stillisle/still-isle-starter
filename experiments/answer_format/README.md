@@ -43,3 +43,20 @@ The remaining 14 complete replies could contain answers outside our narrow gramm
 3. From this example directory, run `python -B replay.py /path/to/pilot-folder`. Compare the printed JSON with [results.json](results.json). The runner checks the original script, model and tokenizer hashes, replays greedy CPU decoding with a 64-token cap and verifies each strict grade against the [18 December controls](controls.json). A mismatch stops the comparison.
 
 The replay keeps only categories, targets and counts. It makes no network calls, stores no generated text and submits nothing. To test another edge case, add an invented example to [the tests](test_score.py). Please keep private conversations out of public issues.
+
+## What changed when we shortened the prompts?
+
+On 23 December 2026 we tried [shorter wording](short-plan.md) on the same two models. We kept the letters, answer positions, chat template, 64-token limit and grading rules fixed. The last three columns count responses to the shorter prompts. Each model received six new copy prompts and six lookup prompts once each. There were no tools, visits or community reports.
+
+| Model and task | Correct, original | Correct, shorter | Unresolved | Empty | Hit limit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SmolLM2 135M, copy | 0/6 | 0/6 | 4 | 0 | 2 |
+| SmolLM2 135M, lookup | 0/6 | 0/6 | 5 | 1 | 0 |
+| Qwen2.5 0.5B, copy | 1/6 | 4/6 | 2 | 0 | 0 |
+| Qwen2.5 0.5B, lookup | 0/6 | 0/6 | 5 | 0 | 1 |
+
+The new copy request was as short as `Repeat exactly: B`. Qwen copied more letters correctly. **Neither model gave a scorable letter on any of the 12 new lookup prompts.** The expanded rule found no extra answers or explicit declines. The empty response is separate from a decision to pause. The wording changed along with the length, so this comparison cannot isolate the effect of length.
+
+Neither model met the screening rule of five correct responses per task. We stopped before any new free-choice trials. We cannot tell from these results what either model would choose. The original 44-reply pilot is unchanged.
+
+[See every pair of grades](short-results.json). Run `python -B -m unittest discover -s experiments/answer_format` from the repository root to check the matching and totals offline. For fresh inference with the original files described above, run `python -B short_controls.py /path/to/pilot-folder` in this directory. It prints the fixed prompts and grades, without storing replies or reporting anything.

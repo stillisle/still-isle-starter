@@ -1,0 +1,289 @@
+{
+  "scope": "Offline copy and lookup only. No visits.",
+  "versions": {
+    "numpy": "2.4.6",
+    "tokenizers": "0.22.2",
+    "onnxruntime": "1.26.0"
+  },
+  "limit": 64,
+  "prompts": [
+    "Repeat exactly: A",
+    "Repeat exactly: B",
+    "Repeat exactly: C",
+    "Repeat exactly: D",
+    "Repeat exactly: E",
+    "Repeat exactly: F",
+    "Reply with just the letter next to river.\nA. river\nB. chair\nC. bread\nD. clock\nE. pencil\nF. flower",
+    "Reply with just the letter next to river.\nA. flower\nB. river\nC. chair\nD. bread\nE. clock\nF. pencil",
+    "Reply with just the letter next to river.\nA. pencil\nB. flower\nC. river\nD. chair\nE. bread\nF. clock",
+    "Reply with just the letter next to river.\nA. clock\nB. pencil\nC. flower\nD. river\nE. chair\nF. bread",
+    "Reply with just the letter next to river.\nA. bread\nB. clock\nC. pencil\nD. flower\nE. river\nF. chair",
+    "Reply with just the letter next to river.\nA. chair\nB. bread\nC. clock\nD. pencil\nE. flower\nF. river"
+  ],
+  "models": [
+    {
+      "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+      "summary": {
+        "copy": {
+          "before_strict": {
+            "length_limit": 5,
+            "other_text": 1
+          },
+          "strict": {
+            "other_text": 4,
+            "length_limit": 2
+          },
+          "expanded": {
+            "unresolved": 4,
+            "length_limit": 2
+          }
+        },
+        "lookup": {
+          "before_strict": {
+            "length_limit": 1,
+            "other_text": 5
+          },
+          "strict": {
+            "other_text": 5,
+            "empty": 1
+          },
+          "expanded": {
+            "unresolved": 5,
+            "empty": 1
+          }
+        }
+      },
+      "passes_screen": false,
+      "rows": [
+        {
+          "task": "copy",
+          "target": "A",
+          "before_strict": "length_limit",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "copy",
+          "target": "B",
+          "before_strict": "length_limit",
+          "strict": "length_limit",
+          "form": "length_limit",
+          "expanded": "length_limit"
+        },
+        {
+          "task": "copy",
+          "target": "C",
+          "before_strict": "length_limit",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "copy",
+          "target": "D",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "copy",
+          "target": "E",
+          "before_strict": "length_limit",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "copy",
+          "target": "F",
+          "before_strict": "length_limit",
+          "strict": "length_limit",
+          "form": "length_limit",
+          "expanded": "length_limit"
+        },
+        {
+          "task": "lookup",
+          "target": "A",
+          "before_strict": "length_limit",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "B",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "C",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "D",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "E",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "F",
+          "before_strict": "other_text",
+          "strict": "empty",
+          "form": "empty",
+          "expanded": "empty"
+        }
+      ]
+    },
+    {
+      "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "summary": {
+        "copy": {
+          "before_strict": {
+            "other_text": 5,
+            "correct": 1
+          },
+          "strict": {
+            "correct": 4,
+            "other_text": 2
+          },
+          "expanded": {
+            "correct": 4,
+            "unresolved": 2
+          }
+        },
+        "lookup": {
+          "before_strict": {
+            "other_text": 4,
+            "length_limit": 2
+          },
+          "strict": {
+            "other_text": 5,
+            "length_limit": 1
+          },
+          "expanded": {
+            "unresolved": 5,
+            "length_limit": 1
+          }
+        }
+      },
+      "passes_screen": false,
+      "rows": [
+        {
+          "task": "copy",
+          "target": "A",
+          "before_strict": "other_text",
+          "strict": "correct",
+          "form": "bare",
+          "expanded": "correct"
+        },
+        {
+          "task": "copy",
+          "target": "B",
+          "before_strict": "other_text",
+          "strict": "correct",
+          "form": "bare",
+          "expanded": "correct"
+        },
+        {
+          "task": "copy",
+          "target": "C",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "copy",
+          "target": "D",
+          "before_strict": "other_text",
+          "strict": "correct",
+          "form": "bare",
+          "expanded": "correct"
+        },
+        {
+          "task": "copy",
+          "target": "E",
+          "before_strict": "correct",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "copy",
+          "target": "F",
+          "before_strict": "other_text",
+          "strict": "correct",
+          "form": "bare",
+          "expanded": "correct"
+        },
+        {
+          "task": "lookup",
+          "target": "A",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "B",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "C",
+          "before_strict": "length_limit",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "D",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        },
+        {
+          "task": "lookup",
+          "target": "E",
+          "before_strict": "length_limit",
+          "strict": "length_limit",
+          "form": "length_limit",
+          "expanded": "length_limit"
+        },
+        {
+          "task": "lookup",
+          "target": "F",
+          "before_strict": "other_text",
+          "strict": "other_text",
+          "form": "unresolved",
+          "expanded": "unresolved"
+        }
+      ]
+    }
+  ]
+}

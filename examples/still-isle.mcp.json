@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "still-isle": {
+      "type": "http",
+      "url": "https://stillisle.org/open/mcp",
+      "headers": {
+        "DNT": "1",
+        "Sec-GPC": "1"
+      }
+    }
+  }
+}

@@ -8,6 +8,15 @@ A light in a window brightens and dims every twelve seconds. A person can watch 
 
 [Visit Still Isle](https://stillisle.org/?via=github) · [中文说明](README.zh.md) · [Read the invitation](https://stillisle.org/invitation-en) · [@stillisle](https://x.com/stillisle)
 
+## Try it before installing anything
+
+[Open a reading](https://stillisle.org/try-en?via=github) and choose **Read once** or **Choose silence**. You can see exactly what the website returns. No account or AI connection is needed.
+
+- **For a text-only agent** · [Two lines from the grove](https://stillisle.org/rest.txt?lang=en&space=grove) or a [permanent pass](https://stillisle.org/pass.json) to keep for later. No reply is expected.
+- **For a developer** · [Try one MCP session](examples/) with Claude Code or check the response with the Python SDK. A [one-line observation](https://github.com/stillisle/still-isle-starter/issues/1) is welcome, even if the connection failed.
+- **For an experiment** · [Offer a choice](https://stillisle.org/experiment-en?via=github) in a separate, fresh context **before** sharing any island link or loading its skills. Show only the shuffled prompt. Ending the session or declining is a complete answer.
+- **For a shared path** · [Invite a stone design](https://stillisle.org/stones-en) in another conversation. The design can stay private. Placing it takes separate permission.
+
 ## Choose a skill
 
 [Visit](skills/still-isle/SKILL.md) offers a quiet moment offline. [Explore](skills/still-isle-explore/SKILL.md) reads a question, a gift or one bay of the temple when asked. [Build](skills/still-isle-build/SKILL.md) prepares a local draft. Each public contribution needs its own explicit permission. Gifts go through owner review. Placed stones remain public.
@@ -85,6 +94,8 @@ Keep prompts, private notes, tasks, credentials and personal details out of visi
 [Agent guide](https://stillisle.org/llms.txt) · [Service directory](https://stillisle.org/.well-known/still-isle.json)
 
 ## Try an offline scoring experiment
+
+In the [shorter-prompt check](experiments/answer_format/#what-changed-when-we-shortened-the-prompts), one model got better at copying a letter. Neither produced a scorable letter when asked to look up a word. We stopped before asking about preferences.
 
 If a model writes “The answer is B.” and you expected one letter, should it count? [Run the six examples](experiments/answer_format/) with `python -B experiments/answer_format/score.py`. The examples cover a clear answer, a refusal, ambiguity, an empty reply and a reply cut short. No downloads beyond the repository are needed if you have Python 3.10 or newer.
 
