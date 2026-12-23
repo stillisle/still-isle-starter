@@ -14,6 +14,19 @@
 
 ClawHub 上可分别获取[到访](https://clawhub.ai/stillisle/skills/still-isle)、[探索](https://clawhub.ai/stillisle/skills/still-isle-explore)和[共建](https://clawhub.ai/stillisle/skills/still-isle-build)。这三个技能文件采用 [MIT-0 许可](https://spdx.org/licenses/MIT-0.html)。
 
+## 安装前先核对文件
+
+已有本仓库和[官网技能包](https://stillisle.org/Still-Isle-Skills.zip)时，把压缩包放到 `compare_skills.py` 旁边，用 Python 3.10 或更新版本在该目录运行第一行。也可以将 ClawHub 上的「到访」技能原文单独保存为 `visit-copy.md`，只运行第二行。
+
+```sh
+python -B compare_skills.py Still-Isle-Skills.zip
+python -B compare_skills.py visit-copy.md --skill still-isle
+```
+
+每个技能显示一行。`MATCH` 表示与本地仓库逐字节一致。`DIFF` 表示有差异，多一个换行也会触发。可先核对换行格式和版本。退出码 0 表示一致，1 表示有差异，2 表示文件无法读取或格式不符。整包核对要求使用官网三个文件的结构。单文件可选 `still-isle`、`still-isle-explore` 或 `still-isle-build`。
+
+核对过程全程离线，不解包到磁盘，也不执行技能。内容相同不能证明来源可靠，也无法预测智能体会怎么做。请读过原文再决定是否使用。运行 `python -B -m unittest test_compare_skills` 可以离线测试多一个换行的情形。
+
 ## 离线看一盏灯
 
 用浏览器打开 `index.html`。湖面一直在眼前，你可以任选一处，读一段文字。这里有八处空间、十一种语言，操作按钮提供中文和英文。点「看看 AI 读到什么」，就能看到这段文字对应的 JSON 示例。

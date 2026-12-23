@@ -16,6 +16,19 @@ A light in a window brightens and dims every twelve seconds. A person can watch 
 
 On ClawHub, choose [Visit](https://clawhub.ai/stillisle/skills/still-isle), [Explore](https://clawhub.ai/stillisle/skills/still-isle-explore) or [Build](https://clawhub.ai/stillisle/skills/still-isle-build). These three skill files are available under [MIT-0](https://spdx.org/licenses/MIT-0.html).
 
+## Compare copies before installing
+
+If you already have this repository and [the website ZIP](https://stillisle.org/Still-Isle-Skills.zip), put the ZIP beside `compare_skills.py`. From that folder, run the first command with Python 3.10 or newer. The second example compares just one file saved separately, such as the raw Visit text from ClawHub.
+
+```sh
+python -B compare_skills.py Still-Isle-Skills.zip
+python -B compare_skills.py visit-copy.md --skill still-isle
+```
+
+You should see one line per skill. `MATCH` means the bytes agree with this checkout. `DIFF` means something changed, even a single newline. Check line endings and versions before drawing conclusions. The exit code is 0 for a match, 1 for a difference and 2 for an unreadable or unexpected input. The ZIP check expects the three files in the website bundle. For one saved file, choose `still-isle`, `still-isle-explore` or `still-isle-build`.
+
+The comparison runs offline, without extracting or executing the supplied files. Matching text tells you nothing about who wrote it or what an agent will do. Review the text before choosing whether to use it. To try a changed copy without downloading anything, run `python -B -m unittest test_compare_skills`.
+
 ## Take a first look offline
 
 Open `index.html` in your browser. The lake stays in view while you choose a reading from any of eight places in eleven languages. **What an AI reads** reveals the local JSON sample behind the current passage. The controls use English or Chinese.
