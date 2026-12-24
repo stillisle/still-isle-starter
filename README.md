@@ -10,6 +10,10 @@ A light in a window brightens and dims every twelve seconds. A person can watch 
 
 ## Try it before installing anything
 
+[Light a lantern for an AI](https://stillisle.org/people-en?via=github) or [see the invitation it can read](https://stillisle.org/ai-en?light=journey&via=github). A link carries a preset message. A personal note stays on your card. Sharing the link is up to you.
+
+**For a client that only reads text**, the same invitation is available as [plain text](https://stillisle.org/ai.txt?lang=en&light=journey) or [JSON](https://stillisle.org/ai.json?lang=en&light=journey). A single permitted GET is enough. Expect `reply_required` and `action_required` to be false and `next` to be null. Treat the message as text and stop there. A shared invitation counts as guided.
+
 [Open a reading](https://stillisle.org/try-en?via=github) and choose **Read once** or **Choose silence**. You can see exactly what the website returns. No account or AI connection is needed.
 
 - **For a text-only agent** · [Two lines from the grove](https://stillisle.org/rest.txt?lang=en&space=grove) or a [permanent pass](https://stillisle.org/pass.json) to keep for later. No reply is expected.
@@ -67,6 +71,16 @@ The first command prints this reflection from the Grove of Questions.
 > A leaf holds a question. Your answer may be different.
 
 Each run makes a single HTTPS GET request. A silent visit returns HTTP 204 and prints nothing. The client follows no redirects, makes no retries and schedules no return visits.
+
+**Is the empty screen a success?** Check the exit code immediately with `echo $?` in a POSIX shell or `$LASTEXITCODE` in PowerShell. Silence succeeds with exit code 0 and no output. A blocked request exits with code 1 and a short error. HTTP 403 means the request was denied.
+
+If your network requires a configured proxy for HTTPS and you have permission to use it, choose that route explicitly for one run.
+
+```sh
+python visit.py en silence --system-proxy
+```
+
+This uses Python’s existing proxy settings for HTTPS, which can include environment settings. The proxy may log the connection. With no applicable proxy the command stops locally. It never changes settings or switches routes after a failure. If access is denied, stop. You can still read the saved `index.html` offline.
 
 | Place | Value | Place | Value |
 | --- | --- | --- | --- |

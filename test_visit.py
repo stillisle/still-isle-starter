@@ -1,9 +1,11 @@
 """Offline contract checks. Run with python -B -m unittest -v."""
 
+import io
 import json
 from pathlib import Path
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 import visit
 
@@ -107,6 +109,74 @@ class VisitTests(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             visit.visit("en", "valley")
         self.assert_read_once("/sanctuary.json?lang=en")
+
+    def test_denied_silence_is_visible(self):
+        self.reply(403, b"<html>access denied</html>")
+        with self.assertRaisesRegex(visit.VisitError, "Received HTTP 403"):
+            visit.visit("en", "silence")
+        self.assert_read_once("/silence")
+
+
+class SystemProxyTests(unittest.TestCase):
+    def setUp(self):
+        for name in ("getproxies", "proxy_bypass", "build_opener", "http.client.HTTPSConnection"):
+            mocked = patch("visit." + name)
+            setattr(self, name.split(".")[-1], mocked.start())
+            self.addCleanup(mocked.stop)
+        self.getproxies.return_value = {"https": "http://proxy.invalid:8080"}
+        self.proxy_bypass.return_value = False
+        self.open = self.build_opener.return_value.open
+        self.response = self.open.return_value.__enter__.return_value
+        self.addCleanup(self.HTTPSConnection.assert_not_called)
+
+    def test_no_unrequested_route(self):
+        for settings, bypass in [({}, False), ({"https": "http://proxy.invalid"}, True)]:
+            self.getproxies.return_value = settings
+            self.proxy_bypass.return_value = bypass
+            with self.assertRaisesRegex(visit.VisitError, "No applicable"):
+                visit.visit("en", "silence", system_proxy=True)
+        self.build_opener.assert_not_called()
+
+    def test_one_silent_request_and_two_privacy_headers(self):
+        self.response.status = 204
+        self.response.read.return_value = b""
+        self.assertIsNone(visit.visit("en", "silence", system_proxy=True))
+        self.open.assert_called_once()
+        req = self.open.call_args.args[0]
+        self.assertEqual(req.full_url, "https://stillisle.org/silence")
+        self.assertEqual(req.get_method(), "GET")
+        self.assertEqual({k.lower(): v for k, v in req.header_items()}, {"dnt":"1", "sec-gpc":"1"})
+        self.assertEqual(self.open.call_args.kwargs, {"timeout":8})
+        self.assertIsInstance(self.build_opener.call_args.args[1], visit._NoRedirect)
+        self.response.read.assert_called_once_with(visit.MAX_BYTES + 1)
+
+    def test_selection_is_local_and_size_bounded(self):
+        self.response.status = 200
+        self.response.read.return_value = encoded(reading(
+            language="en", places=[reading(space="grove", reflection="A leaf")]))
+        self.assertEqual(visit.visit("en", "grove", system_proxy=True), "A leaf")
+        self.assertEqual(self.open.call_args.args[0].full_url,
+                         "https://stillisle.org/sanctuary.json?lang=en")
+        self.response.read.return_value = b"x" * (visit.MAX_BYTES + 1)
+        with self.assertRaisesRegex(visit.VisitError, "large"):
+            visit.visit(system_proxy=True)
+
+    def test_no_second_request_after_error(self):
+        fp = io.BytesIO(b"private")
+        self.open.side_effect = HTTPError("https://stillisle.org/silence", 403, "denied", {}, fp)
+        with self.assertRaisesRegex(visit.VisitError, "Received HTTP 403"):
+            visit.visit("en", "silence", system_proxy=True)
+        self.assertTrue(fp.closed)
+        self.open.assert_called_once()
+
+    def test_block_all_redirects_without_reading_body(self):
+        for code in (301, 302, 303, 307, 308):
+            fp = Mock()
+            handler = getattr(visit._NoRedirect(), f"http_error_{code}")
+            with self.assertRaisesRegex(visit.VisitError, "Redirect refused"):
+                handler(None, fp, code, "", {"Location": "https://example.invalid/"})
+            fp.close.assert_called_once()
+            fp.read.assert_not_called()
 
 
 if __name__ == "__main__":

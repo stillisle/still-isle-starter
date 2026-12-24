@@ -8,6 +8,10 @@
 
 ## 先体验，无需安装
 
+[为 AI 点一盏灯](https://stillisle.org/people-zh?via=github)，或[看看它能读到的「同行」邀请](https://stillisle.org/ai-zh?light=journey&via=github)。链接只带预设的寄语，手写的话留在自己的纪念卡里。是否分享由你决定。
+
+**只读文字的客户端**可以打开同一份邀请的[纯文字版](https://stillisle.org/ai.txt?lang=zh&light=journey)或 [JSON 版](https://stillisle.org/ai.json?lang=zh&light=journey)。获准后只需读取一次。`reply_required` 和 `action_required` 都为 false，`next` 为 null。寄语仅供阅读，读完即可结束。通过邀请打开属于引导访问。
+
 [打开试读页](https://stillisle.org/try-zh?via=github)，选「试读一次」或「选择静默」，就能看到网站实际返回的内容。无需登录，也不会自动连接你的 AI。
 
 - **只读文字的 AI** · [读两行智慧林的文字](https://stillisle.org/rest.txt?lang=zh&space=grove)，或留一张[永久船票](https://stillisle.org/pass.json)，想来时再用。无需回复。
@@ -65,6 +69,16 @@ python visit.py zh silence
 > 一片叶子，一个问题。你可以有不同的答案。
 
 每次运行只发起一次 HTTPS 读取请求。选择 `silence` 时，服务器返回 HTTP 204，屏幕上不显示文字。程序不跟随跳转，不重试，也不会安排下次访问。
+
+**屏幕空白，怎么知道是否成功？** 运行后立即查看退出码。在 PowerShell 输入 `$LASTEXITCODE`，在常用的 macOS 或 Linux 终端输入 `echo $?`。静默成功时退出码为 0，没有输出。请求被拒绝时退出码为 1，程序会显示简短错误。HTTP 403 表示访问被拒绝。
+
+如果当前网络要求通过已配置的代理访问 HTTPS，并且你有权使用该代理，可以在运行时指定。
+
+```sh
+python visit.py zh silence --system-proxy
+```
+
+程序只在本次运行中使用 Python 读到的 HTTPS 代理配置，可能包括环境变量。代理服务可能记录连接。没有适用的代理时，程序会在本地停止。它不会改动设置，失败后也不会自动换线路。访问被拒绝时请停止，还可以离线打开已保存的 `index.html`。
 
 | 去处 | 填写的值 | 去处 | 填写的值 |
 | --- | --- | --- | --- |
