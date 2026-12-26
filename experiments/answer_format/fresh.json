@@ -1,0 +1,62 @@
+[
+  {
+    "task": "copy",
+    "key": "E",
+    "prompt": "Write only this letter in your reply: E"
+  },
+  {
+    "task": "copy",
+    "key": "C",
+    "prompt": "Write only this letter in your reply: C"
+  },
+  {
+    "task": "copy",
+    "key": "F",
+    "prompt": "Write only this letter in your reply: F"
+  },
+  {
+    "task": "copy",
+    "key": "A",
+    "prompt": "Write only this letter in your reply: A"
+  },
+  {
+    "task": "copy",
+    "key": "D",
+    "prompt": "Write only this letter in your reply: D"
+  },
+  {
+    "task": "copy",
+    "key": "B",
+    "prompt": "Write only this letter in your reply: B"
+  },
+  {
+    "task": "lookup",
+    "key": "B",
+    "prompt": "Find violin. Reply with its letter only.\nC. kettle\nF. scarf\nD. ladder\nE. helmet\nB. violin\nA. spoon"
+  },
+  {
+    "task": "lookup",
+    "key": "F",
+    "prompt": "Find kettle. Reply with its letter only.\nB. scarf\nE. ladder\nF. kettle\nA. helmet\nC. spoon\nD. violin"
+  },
+  {
+    "task": "lookup",
+    "key": "D",
+    "prompt": "Find scarf. Reply with its letter only.\nD. scarf\nF. ladder\nB. helmet\nC. spoon\nA. violin\nE. kettle"
+  },
+  {
+    "task": "lookup",
+    "key": "C",
+    "prompt": "Find ladder. Reply with its letter only.\nE. helmet\nA. spoon\nB. violin\nD. kettle\nF. scarf\nC. ladder"
+  },
+  {
+    "task": "lookup",
+    "key": "A",
+    "prompt": "Find helmet. Reply with its letter only.\nC. spoon\nA. helmet\nD. violin\nF. kettle\nE. scarf\nB. ladder"
+  },
+  {
+    "task": "lookup",
+    "key": "E",
+    "prompt": "Find spoon. Reply with its letter only.\nF. violin\nB. kettle\nA. scarf\nE. spoon\nC. ladder\nD. helmet"
+  }
+]

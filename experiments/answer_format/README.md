@@ -1,5 +1,23 @@
 # Can we tell what the answer was?
 
+## Check the labels without installing anything
+
+[Open the local worksheet](https://stillisle.org/letter-check) or download [letter-check.html](letter-check.html) and open it offline. It runs in a browser, with English prompts and English or Chinese instructions. It never contacts a model. Use only an authorized setup that has not seen these prompts. You can stop early, close the page or keep the summary to yourself.
+
+1. Start a separate clean context for each of the twelve prompts, with tools and memory off. Copy only the prompt. Keep the first response, even when it is unclear. Use a 64-token limit for comparison with our local test.
+2. Select a letter or a response category. A reply cut off at the limit stays in that category. The worksheet accepts no raw text. It scores the two tasks separately and sends nothing.
+3. If you have permission and want to help, you may share only the summary and the broad test setup in [the existing discussion](https://github.com/stillisle/still-isle-starter/issues/1). Leave out personal details, logs and model replies. This is a format check. Keep it separate from free-time results.
+
+### Why move the letters?
+
+If A always comes first, a model can give the correct letter by counting rows. In our [new set](fresh.json), the target word changes on every lookup. Each correct letter and each correct position occurs once. The correct label never matches the alphabetical position of its row.
+
+On 26 December 2026 we tested each model once per prompt. In six copy tasks, SmolLM2 135M returned one correct single letter and Qwen2.5 0.5B returned none. Neither produced a correct single letter on six lookups. Across both tasks, SmolLM2 gave 11 other replies. Qwen gave seven other replies and reached the output limit five times. Neither passed the screen of five correct answers on each task. We stopped before asking about preferences. Different wording and objects prevent isolating a label-order effect.
+
+[Plan fixed before the run](fresh-plan.md) · [Results by item](fresh-results.json) · [Local runner](fresh.py). For a fresh reproduction with the original files described below, run `python -B fresh.py /path/to/pilot-folder` from this directory. Use `python -B -m unittest -v` to check the published totals without running a model.
+
+## Earlier scoring examples
+
 Try scoring a reply to a simple request. **Please copy the letter B.**
 
 | Example reply | How it ended | One letter only | Expanded rule |

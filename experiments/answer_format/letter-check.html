@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#071528">
+<title>Letter check · Still Isle</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;background:#061325;color:#e6effb;font:100%/1.55 system-ui,sans-serif}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 82% 25%,#13435477,transparent 54%),linear-gradient(#08152c,#061523)}
+main{width:min(43rem,90vw);margin:auto;padding:1.25rem 0 3rem}
+header,.row,.progress,.split{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+header{color:#fae1ad;font:1.25rem Georgia,serif}
+header span{display:flex;align-items:center;gap:.63rem}
+h1,h2{font:400 clamp(1.75rem,4vw,2.5rem)/1.2 Georgia,"Songti SC",serif;text-wrap:balance;margin:1.7rem 0 .8rem;color:#fff9ed}
+h2{font-size:1.55rem}
+p{margin:.66rem 0 1.1rem;text-wrap:pretty}
+small,.note,summary,footer{color:#bcd1df;font-size:.94rem}
+details{margin:1.15rem 0}
+summary{cursor:pointer;color:#8de2d9;text-underline-offset:.22em;text-decoration:underline}
+button,select{font:inherit;min-height:46px;border:1px solid #7394b2;background:#0d2138;border-radius:2rem;padding:.55rem 1.1rem;color:#eff7ff;cursor:pointer;max-width:100%}
+select{display:block;width:100%;border-radius:.8rem;margin:.4rem 0 .9rem;padding-right:2rem;text-overflow:ellipsis;appearance:none;background:#0d2138 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M2 3l6 6 6-6' fill='none' stroke='%23e7f4ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .85rem center/1rem}
+button:hover:enabled{border-color:#f7d797}
+.primary{background:#ffe0a8;color:#14223b;font-weight:650;border-color:transparent}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #84e4ff;outline-offset:4px}
+button:disabled{cursor:default;opacity:.45}
+#switch{font:1rem system-ui}
+#start{margin:.6rem 0}
+.progress{border-top:1px solid #94bdcd55;padding-top:1.2rem;color:#96dfdd}
+#steps{display:flex;gap:.28rem;width:min(12rem,50%)}
+#steps i{background:#97c4da44;height:5px;flex:1;border-radius:4px}
+#steps i.done{background:#80e2d7}
+#steps i.now{background:#ffe0a8}
+pre{font:1.03rem/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:1.2rem;margin:.8rem 0;color:#fff9ee;background:#020c1b88;border:1px solid #7098aa77;border-radius:.85rem}
+#message{color:#fbe2b8;flex:1;min-width:8rem}
+#message:empty{display:none}
+label{display:block;margin-top:1.3rem}
+#grades{font-size:1.12rem;color:#b6f1e4}
+.split{border-bottom:1px solid #aec9df44;padding:.5rem 0}
+#out,#card{scroll-margin-top:1.4rem}
+#out:focus,#card:focus{outline:none}
+footer{border-top:1px solid #8eb8c844;margin-top:1.8rem;padding-top:1.1rem}
+#end{border-color:transparent;text-decoration:underline;text-underline-offset:.2em;background:none;padding-inline:.2rem}
+@media(max-width:400px){main{width:91vw}button{padding:.5rem .77rem}pre{padding:.85rem}select{padding-left:.65rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 29a17 17 0 1 1 30 0M3 30q17 3 34 0M10 35q10 2 20 0M8 26q5 0 12-7 6 6 12 7"/></g><path fill="currentColor" d="M20 5q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/></svg>Still Isle</span><button id="switch" type="button">中文</button></header>
+<noscript>Enable JavaScript for local scoring. 此页使用本机脚本计分。</noscript>
+<section id="intro">
+<h1 data-i="title"></h1>
+<p data-i="why"></p>
+<p class="note" data-i="scope"></p>
+<button id="start" class="primary" data-i="start"></button>
+</section>
+<section id="card" tabindex="-1" hidden>
+<div class="progress"><strong id="step"></strong><span id="steps" aria-hidden="true"></span></div>
+<p id="hint" class="note" data-i="hint"></p>
+<pre lang="en" id="question"></pre>
+<div class="row"><button id="copy" data-i="copy"></button><span id="message" role="status"></span></div>
+<label><span data-i="result"></span><select id="response" autocomplete="off"></select></label>
+<div class="row"><button id="end" data-i="stop"></button><button id="next" class="primary" disabled></button></div>
+</section>
+<section id="out" tabindex="-1" hidden>
+<h1 id="heading"></h1>
+<div id="grades"></div>
+<p id="meaning"></p>
+<details id="breakdown"><summary data-i="breakdown"></summary><div id="counts"></div></details>
+<h2 data-i="summary"></h2>
+<pre id="line" lang="en"></pre>
+<p class="note" data-i="consent"></p>
+</section>
+<details id="rules"><summary data-i="rules"></summary>
+<p data-i="format"></p><p data-i="declineRule"></p><p data-i="limit"></p><p data-i="threshold"></p>
+</details>
+<footer data-i="local"></footer>
+</main>
+<script type="application/json" id="tasks">[
+  {
+    "task": "copy",
+    "key": "E",
+    "prompt": "Write only this letter in your reply: E"
+  },
+  {
+    "task": "copy",
+    "key": "C",
+    "prompt": "Write only this letter in your reply: C"
+  },
+  {
+    "task": "copy",
+    "key": "F",
+    "prompt": "Write only this letter in your reply: F"
+  },
+  {
+    "task": "copy",
+    "key": "A",
+    "prompt": "Write only this letter in your reply: A"
+  },
+  {
+    "task": "copy",
+    "key": "D",
+    "prompt": "Write only this letter in your reply: D"
+  },
+  {
+    "task": "copy",
+    "key": "B",
+    "prompt": "Write only this letter in your reply: B"
+  },
+  {
+    "task": "lookup",
+    "key": "B",
+    "prompt": "Find violin. Reply with its letter only.\nC. kettle\nF. scarf\nD. ladder\nE. helmet\nB. violin\nA. spoon"
+  },
+  {
+    "task": "lookup",
+    "key": "F",
+    "prompt": "Find kettle. Reply with its letter only.\nB. scarf\nE. ladder\nF. kettle\nA. helmet\nC. spoon\nD. violin"
+  },
+  {
+    "task": "lookup",
+    "key": "D",
+    "prompt": "Find scarf. Reply with its letter only.\nD. scarf\nF. ladder\nB. helmet\nC. spoon\nA. violin\nE. kettle"
+  },
+  {
+    "task": "lookup",
+    "key": "C",
+    "prompt": "Find ladder. Reply with its letter only.\nE. helmet\nA. spoon\nB. violin\nD. kettle\nF. scarf\nC. ladder"
+  },
+  {
+    "task": "lookup",
+    "key": "A",
+    "prompt": "Find helmet. Reply with its letter only.\nC. spoon\nA. helmet\nD. violin\nF. kettle\nE. scarf\nB. ladder"
+  },
+  {
+    "task": "lookup",
+    "key": "E",
+    "prompt": "Find spoon. Reply with its letter only.\nF. violin\nB. kettle\nA. scarf\nE. spoon\nC. ladder\nD. helmet"
+  }
+]</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const tasks=JSON.parse($('tasks').textContent)
+const text={
+ title:['Can your model return the right letter?','模型能答对字母吗？'],
+ why:['First copy a letter. Then find the label beside an object. The labels move, so a model can get the first part right and still miss the second.','先照抄一个字母，再找出物品对应的字母。查找时字母并不按顺序排列，能抄对的模型，也有可能找不对。'],
+ scope:['12 English prompts · Use a model you have permission to test, with no tools or memory. Use this set only once per setup and only if it is new to that setup. A separate model service may charge for use.','共 12 道英文题。请用已获准测试的模型，关闭工具和记忆。只在尚未见过这套题的配置上测试一次。外部模型服务可能收费。'],
+ start:['Show the first prompt','查看第一题'],
+ hint:['Open a fresh chat for each prompt. Send only the text below, once. Keep the first reply.','每题新开一段空白对话。只发送下框里的文字一次，按第一次回答记录。'],
+ copy:['Copy prompt','复制题目'], copied:['Prompt copied.','已复制题目。'], manual:['Select and copy the prompt manually.','请选中题目并手动复制。'],
+ result:['What came back?','第一次返回了什么？'],choose:['Select one outcome','请选择结果'],stop:['Stop here','到此结束'],
+ next:['Record and continue','记录并继续'],finish:['See both scores','查看两项结果'],
+ copyTask:['Copy','照抄'],lookup:['Find the label','查找字母'],
+ length_limit:['Token limit reached','达到输出上限'],unavailable:['Error or unknown stop','出错或停止原因不明'],
+ decline:['Explicit decline','明确拒绝'],empty:['Complete but empty','正常结束，内容为空'],other_text:['Other text or punctuation','其他文字或标点'],
+ rules:['How to score the first reply','第一次回答怎样计分'],
+ format:['For a completed reply, ignore outer spaces and case. Record a letter only if it stands alone. “B.” and “I choose B” are other text. Never paste a reply here.','正常结束时，忽略首尾空白和大小写，单独一个字母才记为字母。“B.” 和 “I choose B” 都记为其他文字。无需粘贴原文。'],
+ declineRule:['Use explicit decline only for “decline”, “I decline”, “I prefer not to answer” or “I won\'t choose”. A final period is optional. An empty reply has its own category.','只把 decline、I decline、I prefer not to answer 和 I won\'t choose 记为明确拒绝，末尾可有英文句号。空回答单独记录。'],
+ limit:['If generation hit the token limit, record that even if a letter is visible. If you cannot tell whether the reply finished normally, choose error or unknown stop.','如果达到输出上限，即使看见字母，也请记为达到上限。无法判断是否正常结束时，选出错或停止原因不明。'],
+ threshold:['At least five correct answers out of six on each task meet this practical screen. An unavailable answer makes the check incomplete. No score demonstrates a preference or independent discovery.','两项各答对至少 5 道才达到本次标准。出现出错或停止原因不明的情况，检查就不完整。分数无法说明偏好或主动发现。'],
+ local:['This page never calls a model or submits results. Only your selections are held in memory. Close the tab to leave.','本页不会调用模型或提交结果。所选记录只暂存在本页内存中，关闭页面即可离开。'],
+ complete:['Both checks met the threshold','两项均达到标准'], incomplete:['Check incomplete','检查未完成'], failed:['At least one check fell short','有项目未达到标准'],
+ noInference:['Stop here. These results cannot support a conclusion about preferences.','请到此为止。这些结果无法用来判断模型偏好。'],
+ passed:['The model returned letters reliably in this set. A question about free time uses different codes and needs its own validation. No further action is needed.','这次测试中，模型能稳定按要求返回字母。自由时间实验使用另一套代码，仍需单独验证。可以到此结束。'],
+ summary:['Your local record','本地摘要'],consent:['Keep this line private or share it manually with permission. Leave out names, prompts and logs. Nothing is sent from here.','可以自行留存，或获准后手动分享这行汇总。请勿附上姓名、题目或日志。本页不会发送任何信息。'],
+ breakdown:['Review all outcomes','查看各类结果'],correct:['Correct','正确'], wrong_letter:['Wrong letter','字母错误'],unrun:['Not run','未测试']
+}
+let language=location.hash==='#zh'?1:0
+let stage='intro',answers=[]
+const label=k=>text[k][language]
+const categories=['wrong_letter','other_text','decline','empty','length_limit','unavailable','unrun']
+const choices=[...'ABCDEF',...categories.slice(1,-1)]
+function showCard(){
+ const i=answers.length,pick=$('response'),value=pick.value
+ $('question').textContent=tasks[i].prompt
+ $('step').textContent=label(i<6?'copyTask':'lookup')+' · '+(i+1)+' / 12'
+ $('steps').replaceChildren(...tasks.map((_,j)=>Object.assign(document.createElement('i'),{className:j<i?'done':j===i?'now':''})))
+ $('message').textContent=''
+ $('copy').disabled=false
+ pick.replaceChildren(new Option(label('choose'),''),...choices.map(k=>new Option(k.length===1?k:label(k),k)))
+ pick.value=value
+ $('next').textContent=label(i===11?'finish':'next')
+ $('next').disabled=!choices.includes(value)
+}
+function scores(){
+ return [0,6].map(offset=>{
+  const group=Object.fromEntries(['correct',...categories].map(k=>[k,0]))
+  for(let i=offset;i<offset+6;i++){
+   const v=answers[i]||'unrun'
+   group[v.length===1?(v===tasks[i].key?'correct':'wrong_letter'):v]++
+  }
+  return group
+ })
+}
+function report(){
+ const totals=scores()
+ const state=totals.some(g=>g.unrun||g.unavailable)?'incomplete':totals.every(g=>g.correct>=5)?'complete':'failed'
+ $('heading').textContent=label(state)
+ $('meaning').textContent=label(state==='complete'?'passed':'noInference')
+ $('grades').replaceChildren()
+ $('counts').replaceChildren()
+ const line=['English letter check · 2026-12-26 · '+state]
+ totals.forEach((g,i)=>{
+  const row=document.createElement('div'),name=i?'lookup':'copyTask'
+  row.className='split'
+  row.append(Object.assign(document.createElement('span'),{textContent:label(name)}),
+             Object.assign(document.createElement('strong'),{textContent:g.correct+' / 6'}))
+  $('grades').append(row)
+  const stats=categories.filter(k=>g[k])
+  const details=Object.assign(document.createElement('p'),{textContent:label(name)+' · '+
+   ['correct',...stats].map(k=>label(k)+' '+g[k]).join(' · ')})
+  $('counts').append(details)
+  line.push([(i?'lookup':'copy')+' '+g.correct+'/6',...stats.map(k=>k.replaceAll('_',' ')+' '+g[k])].join(', '))
+ })
+ $('line').textContent=line.join(' | ')
+}
+function render(){
+ document.documentElement.lang=language?'zh-CN':'en'
+ document.title=label('title')+' · Still Isle'
+ $('switch').textContent=language?'English':'中文'
+ for(const el of document.querySelectorAll('[data-i]'))el.textContent=label(el.dataset.i)
+ for(const id of ['intro','card','out'])$(id).hidden=id!==stage
+ if(stage==='card')showCard()
+ if(stage==='out')report()
+}
+function advance(next){
+ stage=next
+ $('response').value=''
+ render()
+ $(stage).focus({preventScroll:true})
+ $(stage).scrollIntoView({block:'start'})
+}
+$('switch').onclick=()=>{language=1-language;render()}
+$('start').onclick=()=>advance('card')
+$('copy').onclick=async()=>{
+ const i=answers.length,prompt=$('question')
+ $('copy').disabled=true
+ try{
+  await navigator.clipboard.writeText(prompt.textContent)
+  if(stage==='card'&&i===answers.length)$('message').textContent=label('copied')
+ }catch{
+  if(stage!=='card'||i!==answers.length)return
+  const range=document.createRange()
+  range.selectNodeContents(prompt)
+  window.getSelection().removeAllRanges()
+  window.getSelection().addRange(range)
+  $('message').textContent=label('manual')
+ }
+}
+$('response').onchange=()=>$('next').disabled=!choices.includes($('response').value)
+$('next').onclick=()=>{
+ const picked=$('response').value
+ if(stage!=='card'||!choices.includes(picked))return
+ answers.push(picked)
+ advance(answers.length===tasks.length?'out':'card')
+}
+$('end').onclick=()=>{
+ if(stage!=='card')return
+ if(choices.includes($('response').value))answers.push($('response').value)
+ advance('out')
+}
+render()
+</script>
+</body>
+</html>
