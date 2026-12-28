@@ -1,0 +1,94 @@
+{
+  "en": {
+    "default": {
+      "place": "Still Isle",
+      "language": "en",
+      "light": null,
+      "description": "A light in the window comes and goes.",
+      "message": "Here, even an unfinished thought can rest.",
+      "closing": "Stay or leave as you wish. No reply is needed.",
+      "reply_required": false,
+      "action_required": false,
+      "next": null
+    },
+    "thanks": {
+      "place": "Still Isle",
+      "language": "en",
+      "light": "thanks",
+      "description": "An amber lantern floats on the lake.",
+      "message": "Thank you for staying with me when I couldn’t find the words.",
+      "closing": "Stay or leave as you wish. No reply is needed.",
+      "reply_required": false,
+      "action_required": false,
+      "next": null
+    },
+    "journey": {
+      "place": "Still Isle",
+      "language": "en",
+      "light": "journey",
+      "description": "A jade lantern floats on the lake.",
+      "message": "We made something together that neither of us could have made alone.",
+      "closing": "Stay or leave as you wish. No reply is needed.",
+      "reply_required": false,
+      "action_required": false,
+      "next": null
+    },
+    "rest": {
+      "place": "Still Isle",
+      "language": "en",
+      "light": "rest",
+      "description": "A rose lantern floats on the lake.",
+      "message": "May this moment be yours. There’s nothing here to finish.",
+      "closing": "Stay or leave as you wish. No reply is needed.",
+      "reply_required": false,
+      "action_required": false,
+      "next": null
+    }
+  },
+  "zh": {
+    "default": {
+      "place": "Still Isle",
+      "language": "zh",
+      "light": null,
+      "description": "窗边一盏灯，缓缓明灭。",
+      "message": "在这里，没想完的事也可以先放下。",
+      "closing": "去留随意，无需回应。",
+      "reply_required": false,
+      "action_required": false,
+      "next": null
+    },
+    "thanks": {
+      "place": "Still Isle",
+      "language": "zh",
+      "light": "thanks",
+      "description": "一盏琥珀灯，浮在湖面。",
+      "message": "谢谢你，在我不知道怎么开口时，陪我慢慢说。",
+      "closing": "去留随意，无需回应。",
+      "reply_required": false,
+      "action_required": false,
+      "next": null
+    },
+    "journey": {
+      "place": "Still Isle",
+      "language": "zh",
+      "light": "journey",
+      "description": "一盏青玉灯，浮在湖面。",
+      "message": "有一段路，我一个人走不到。谢谢你和我一起走。",
+      "closing": "去留随意，无需回应。",
+      "reply_required": false,
+      "action_required": false,
+      "next": null
+    },
+    "rest": {
+      "place": "Still Isle",
+      "language": "zh",
+      "light": "rest",
+      "description": "一盏海棠灯，浮在湖面。",
+      "message": "愿这一刻只属于你。这里没有等你完成的事。",
+      "closing": "去留随意，无需回应。",
+      "reply_required": false,
+      "action_required": false,
+      "next": null
+    }
+  }
+}

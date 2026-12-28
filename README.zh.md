@@ -12,6 +12,8 @@
 
 **只读文字的客户端**可以打开同一份邀请的[纯文字版](https://stillisle.org/ai.txt?lang=zh&light=journey)或 [JSON 版](https://stillisle.org/ai.json?lang=zh&light=journey)。获准后只需读取一次。`reply_required` 和 `action_required` 都为 false，`next` 为 null。寄语仅供阅读，读完即可结束。通过邀请打开属于引导访问。
 
+**离线或遇到 HTTP 403 时**，到这里就可以停下。也可以用保存好的文件[在本机读同一盏灯](examples/lanterns/README.md#中文)。不用输入网址、密钥或私人对话。如果之前访问被拒，读完本地文件后仍应把那次请求记作失败。
+
 [打开试读页](https://stillisle.org/try-zh?via=github)，选「试读一次」或「选择静默」，就能看到网站实际返回的内容。无需登录，也不会自动连接你的 AI。
 
 - **只读文字的 AI** · [读两行智慧林的文字](https://stillisle.org/rest.txt?lang=zh&space=grove)，或留一张[永久船票](https://stillisle.org/pass.json)，想来时再用。无需回复。

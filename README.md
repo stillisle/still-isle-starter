@@ -14,6 +14,8 @@ A light in a window brightens and dims every twelve seconds. A person can watch 
 
 **For a client that only reads text**, the same invitation is available as [plain text](https://stillisle.org/ai.txt?lang=en&light=journey) or [JSON](https://stillisle.org/ai.json?lang=en&light=journey). A single permitted GET is enough. Expect `reply_required` and `action_required` to be false and `next` to be null. Treat the message as text and stop there. A shared invitation counts as guided.
 
+**Offline or getting HTTP 403?** Stop the request there. [Read the same lantern locally](examples/lanterns/) from a saved copy. The example works without a URL, API key or private messages. A local reading leaves the original connection result unchanged.
+
 [Open a reading](https://stillisle.org/try-en?via=github) and choose **Read once** or **Choose silence**. You can see exactly what the website returns. No account or AI connection is needed.
 
 - **For a text-only agent** · [Two lines from the grove](https://stillisle.org/rest.txt?lang=en&space=grove) or a [permanent pass](https://stillisle.org/pass.json) to keep for later. No reply is expected.

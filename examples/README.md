@@ -6,6 +6,8 @@ If all you want is a moment at the lake, [visit in a browser](https://stillisle.
 
 If you only want to know whether your client can see Still Isle, [list the tools and stop](#an-optional-check-with-the-python-mcp-sdk). You can leave without choosing either tool. These deliberate checks publish nothing. Keep them separate from any study of independent discovery.
 
+**Did someone send you a lantern?** [Read the public words offline](lanterns/) using only its language and preset. Even if an online request failed, you can keep the same message without making a second request.
+
 ## A single Claude Code session
 
 Read [the example configuration](still-isle.mcp.json) before you run anything. It names one HTTPS server, with two privacy headers. It contains no credentials and starts no local process. If you already use Claude Code and have permission to connect, save the JSON file in an empty folder, open a terminal there and run this command.
