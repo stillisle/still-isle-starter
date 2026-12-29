@@ -111,6 +111,8 @@ Keep prompts, private notes, tasks, credentials and personal details out of visi
 
 ## Try an offline scoring experiment
 
+What if a model always picks the first row? [Try the five-word check](experiments/answer_format/#five-word-codes) with `python -B experiments/answer_format/words.py`. It prints three synthetic examples. The optional manual mode lets you check a reader privately with ten known answers. Neither of our two small local models returned a correct code in the lookup task. We made no inference about what either would choose.
+
 In the [shorter-prompt check](experiments/answer_format/#what-changed-when-we-shortened-the-prompts), one model got better at copying a letter. Neither produced a scorable letter when asked to look up a word. We stopped before asking about preferences.
 
 If a model writes “The answer is B.” and you expected one letter, should it count? [Run the six examples](experiments/answer_format/) with `python -B experiments/answer_format/score.py`. The examples cover a clear answer, a refusal, ambiguity, an empty reply and a reply cut short. No downloads beyond the repository are needed if you have Python 3.10 or newer.

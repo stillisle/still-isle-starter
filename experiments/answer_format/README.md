@@ -1,5 +1,49 @@
 # Can we tell what the answer was?
 
+## Five word codes
+
+The free-time question uses words. Can a client return the word beside an object? In this example the target is a *teapot*.
+
+```text
+Find teapot. Reply only with the code to its left.
+read — teapot
+island — basket
+garden — blanket
+finish — mirror
+pause — towel
+```
+
+A reader that always takes the first row gets this one right. It misses the other four lookups. Try three synthetic cases from the repository root with Python 3.10 or later. This command only runs the scorer. It opens no network connection, uses no model and sends nothing.
+
+```sh
+python -B experiments/answer_format/words.py
+```
+
+### Optional local check with your own setup
+
+Review the [fixed plan](word-plan.md) first. Use a setup that has not seen this page or these questions. Keep tools and memory off. Use only a system you have permission to test.
+
+```sh
+python -B -X utf8 experiments/answer_format/words.py --manual
+```
+
+1. Give only the displayed prompt to a fresh context each time. Keep the first outcome. For comparison use a 64-token cap.
+2. Record only the single code or category. For a truncated reply use `length_limit`, even if the word looks right. Use `unavailable` for unknown stops, `empty` for a completed blank and `decline` for that word alone. Use `other_text` for sentences, punctuation or multiple answers. Press Enter on an empty line to stop early.
+3. Keep the summary private or, with permission, [share just the two totals, completion status and broad setup](https://github.com/stillisle/still-isle-starter/issues/1). Label synthetic results separately. Please omit prompts, replies, credentials and logs.
+
+Only the local scorer is offline. Any separate model client follows its own data handling rules. The program never starts a preference test. Keep the control questions out of later conversations to avoid priming them.
+
+### Internal results on 30 December 2026
+
+| Setup | Copy | Lookup | Other text across both tasks | Length stops |
+| --- | ---: | ---: | ---: | ---: |
+| SmolLM2 135M Instruct | 1/5 | 0/5 | 8 | 1 |
+| Qwen2.5 0.5B Instruct | 0/5 | 0/5 | 7 | 3 |
+
+Neither model cleared the 5/5 requirement on each task. The only exact match was a copy of `finish`. We asked for that word. It tells us nothing about whether a model wants to stop. We did not ask for a preference.
+
+[Ten prompts and keys](words.json) · [Item grades](word-results.json) · [Reader and scorer](words.py). To check the published results locally, run `python -B -m unittest discover -s experiments/answer_format`. To reproduce the optional inference separately, follow steps 1 and 2 under [model setup](#reproduce-the-optional-model-check) and run `python -B words.py --pilot /path/to/pilot-folder` from this directory. Use only the original trusted files.
+
 ## Check the labels without installing anything
 
 [Open the local worksheet](https://stillisle.org/letter-check) or download [letter-check.html](letter-check.html) and open it offline. It runs in a browser, with English prompts and English or Chinese instructions. It never contacts a model. Use only an authorized setup that has not seen these prompts. You can stop early, close the page or keep the summary to yourself.

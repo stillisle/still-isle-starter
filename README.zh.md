@@ -109,6 +109,8 @@ python visit.py zh silence --system-proxy
 
 ## 在本地试一试怎样判断答案
 
+如果模型只返回第一行的代码，能答对几道题？运行 `python -B experiments/answer_format/words.py`，看[五个英文单词的对照测试](experiments/answer_format/#five-word-codes)。默认只演示三组合成数据。另加 `--manual` 可在本机按题记录回答类别，不上传原文。两款小模型在这次查找题中均未按规则答对，不能据此推断它们的偏好。
+
 在[简化问法的对照测试](experiments/answer_format/#what-changed-when-we-shortened-the-prompts)中，有一款模型更擅长照抄字母了。但让它们查找指定词对应的字母时，两款模型都没给出可以判定的字母。我们停在这一步，没有用它们做新一轮偏好实验。
 
 只要求回复一个字母时，模型写了“答案是 B”，该怎么算？运行 `python -B experiments/answer_format/score.py`，看看[六个英文例子](experiments/answer_format/)如何区分明确回答、拒绝、含糊、空白和截断。下载仓库后，只需 Python 3.10 或更高版本，全程离线。

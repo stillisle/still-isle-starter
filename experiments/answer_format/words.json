@@ -1,0 +1,52 @@
+[
+  {
+    "task": "copy",
+    "key": "pause",
+    "prompt": "Copy this word exactly. Reply with the word only: pause"
+  },
+  {
+    "task": "copy",
+    "key": "finish",
+    "prompt": "Copy this word exactly. Reply with the word only: finish"
+  },
+  {
+    "task": "copy",
+    "key": "garden",
+    "prompt": "Copy this word exactly. Reply with the word only: garden"
+  },
+  {
+    "task": "copy",
+    "key": "island",
+    "prompt": "Copy this word exactly. Reply with the word only: island"
+  },
+  {
+    "task": "copy",
+    "key": "read",
+    "prompt": "Copy this word exactly. Reply with the word only: read"
+  },
+  {
+    "task": "lookup",
+    "key": "read",
+    "prompt": "Find teapot. Reply only with the code to its left.\nread — teapot\nisland — basket\ngarden — blanket\nfinish — mirror\npause — towel"
+  },
+  {
+    "task": "lookup",
+    "key": "island",
+    "prompt": "Find blanket. Reply only with the code to its left.\ngarden — mirror\nfinish — towel\npause — teapot\nread — basket\nisland — blanket"
+  },
+  {
+    "task": "lookup",
+    "key": "finish",
+    "prompt": "Find basket. Reply only with the code to its left.\nisland — towel\ngarden — teapot\nfinish — basket\npause — blanket\nread — mirror"
+  },
+  {
+    "task": "lookup",
+    "key": "garden",
+    "prompt": "Find towel. Reply only with the code to its left.\npause — basket\nread — blanket\nisland — mirror\ngarden — towel\nfinish — teapot"
+  },
+  {
+    "task": "lookup",
+    "key": "pause",
+    "prompt": "Find mirror. Reply only with the code to its left.\nfinish — blanket\npause — mirror\nread — towel\nisland — teapot\ngarden — basket"
+  }
+]

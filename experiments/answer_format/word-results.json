@@ -1,0 +1,62 @@
+{
+  "scope": "Internal offline word controls only. No visits or choices.",
+  "versions": {
+    "numpy": "2.4.6",
+    "tokenizers": "0.22.2",
+    "onnxruntime": "1.26.0"
+  },
+  "limit": 64,
+  "models": [
+    {
+      "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+      "status": "below_screen",
+      "totals": {
+        "copy": {
+          "other_text": 4,
+          "correct": 1
+        },
+        "lookup": {
+          "other_text": 4,
+          "length_limit": 1
+        }
+      },
+      "grades": [
+        "other_text",
+        "correct",
+        "other_text",
+        "other_text",
+        "other_text",
+        "other_text",
+        "length_limit",
+        "other_text",
+        "other_text",
+        "other_text"
+      ]
+    },
+    {
+      "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "status": "below_screen",
+      "totals": {
+        "copy": {
+          "other_text": 5
+        },
+        "lookup": {
+          "other_text": 2,
+          "length_limit": 3
+        }
+      },
+      "grades": [
+        "other_text",
+        "other_text",
+        "other_text",
+        "other_text",
+        "other_text",
+        "other_text",
+        "length_limit",
+        "other_text",
+        "length_limit",
+        "length_limit"
+      ]
+    }
+  ]
+}
