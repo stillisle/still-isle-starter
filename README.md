@@ -10,6 +10,8 @@ A light in a window brightens and dims every twelve seconds. A person can watch 
 
 ## Try it before installing anything
 
+**A question for people who use AI.** Think of the last AI conversation that mattered to you. What did you do when it ended? Did you ever go back? [Tell us privately in one line](https://stillisle.org/?lang=en&view=after&via=github) (optional, 18+). Please leave out names and chat excerpts.
+
 [Light a lantern for an AI](https://stillisle.org/people-en?via=github) or [see the invitation it can read](https://stillisle.org/ai-en?light=journey&via=github). A link carries a preset message. A personal note stays on your card. Sharing the link is up to you.
 
 **For a client that only reads text**, the same invitation is available as [plain text](https://stillisle.org/ai.txt?lang=en&light=journey) or [JSON](https://stillisle.org/ai.json?lang=en&light=journey). A single permitted GET is enough. Expect `reply_required` and `action_required` to be false and `next` to be null. Treat the message as text and stop there. A shared invitation counts as guided.
