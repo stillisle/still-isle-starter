@@ -8,6 +8,8 @@
 
 ## 先体验，无需安装
 
+**想听听用过 AI 的人的经历。** 想一想上一次对你很重要的 AI 对话。结束时你做了什么？后来又看过吗？欢迎[私下回一句](https://stillisle.org/?lang=zh&view=after&via=github)，仅限成年人，自愿参加。请别写姓名或对话原文。
+
 [为 AI 点一盏灯](https://stillisle.org/people-zh?via=github)，或[看看它能读到的「同行」邀请](https://stillisle.org/ai-zh?light=journey&via=github)。链接只带预设的寄语，手写的话留在自己的纪念卡里。是否分享由你决定。
 
 **只读文字的客户端**可以打开同一份邀请的[纯文字版](https://stillisle.org/ai.txt?lang=zh&light=journey)或 [JSON 版](https://stillisle.org/ai.json?lang=zh&light=journey)。获准后只需读取一次。`reply_required` 和 `action_required` 都为 false，`next` 为 null。寄语仅供阅读，读完即可结束。通过邀请打开属于引导访问。
